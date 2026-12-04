@@ -1,5 +1,5 @@
 # PDR-001 · Development process for ITC Club Hub
-Status: Proposed
+Status: Accepted
 Date: 2026-12-04        Deciders: Be Sovanntheavathana, Bou Socheat, Leng Choulita, Sron Lyfang, Sarim Sereyboth
 
 ## Context
@@ -59,7 +59,8 @@ flowchart TD
 ```
 
 ## Approvals
-- Bou Socheat, 2026-12-04: approved
-- Be Sovanntheavathana, 2026-12-04: approved
-- Leng Choulita, 2026-12-04: approved
-- Sron lyfang, 2026-12-04: approved
+- Bou Socheat, 2026-12-04: accepted
+- Be Sovanntheavathana, 2026-12-04: accepted
+- Leng Choulita, 2026-12-04: accepted
+- Sron lyfang, 2026-12-04: accepted
+- Sarim Sereyboth, 2026-12-04 accepted
