@@ -1,0 +1,13 @@
+flowchart TD
+  R["Requirements & SRS (week 5–6) · Product Owner & Business Analyst"] --> M["UML Modelling & Walking Skeleton (week 7) · Developers"]
+  M --> C1["Checkpoint 1 Review (week 8) · Whole team & Client"]
+  C1 --> PB["Product Backlog · Product Owner"]
+  PB --> SP["Sprint Planning · Whole team"]
+  SP --> DT["Develop & Test · Developers & Testers"]
+  DT --> SR["Sprint Review · Client & Product Owner"]
+  SR -. "new or changed stories" .-> PB
+  SR --> RET["Retrospective · Whole team"]
+  RET --> DEC{"Another sprint? · Product Owner & Scrum Master"}
+  DEC -- "yes" --> SP
+  DEC -- "no" --> H["Hardening & Freeze (week 13) · Developers & DevOps"]
+  H --> SUB["Submission & Final Demo (week 14) · Whole team & Client"]
