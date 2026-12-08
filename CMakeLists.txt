@@ -34,7 +34,7 @@ FetchContent_Declare(
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
-add_executable(clubhub_tests tests/ConsoleOutputTest.cpp tests/StudentPrivacyTest.cpp)
+add_executable(clubhub_tests tests/ConsoleOutputTest.cpp tests/StudentPrivacyTest.cpp tests/cancellation_rule_test.cpp)
 target_link_libraries(clubhub_tests PRIVATE clubhub_core GTest::gtest_main)
 
 include(GoogleTest)
