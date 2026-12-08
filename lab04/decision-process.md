@@ -3,7 +3,7 @@ Status: Accepted
 Date: 2026-12-04        Deciders: Be Sovanntheavathana, Bou Socheat, Leng Choulita, Sron Lyfang, Sarim Sereyboth
 
 ## Context
-1. Team longblackcoffee consists of 5 students working roughly 4 hours per person per week over a 15-week semester (source: `lab01/team-charter.md`).
+1. Team longblackcoffee consists of 5 students working roughly 6 hours per person per week over a 15-week semester (source: `lab01/team-charter.md` fallback).
 2. The teaching assistant acts as the client and is available weekly for roughly 30 minutes to clarify requirements and review increments (source: case-study brief).
 3. The course enforces fixed milestones: a midterm checkpoint reviewing requirements and UML models in week 8, two development sprints in weeks 9–12, and final submission and demo in week 14 (source: case-study brief).
 4. Requirements are still evolving in week 4—core rules are known, but details such as the waiting list, reminder format, and reporting layout remain uncertain (source: `lab01/problem-statement.md`).
@@ -12,9 +12,9 @@ Date: 2026-12-04        Deciders: Be Sovanntheavathana, Bou Socheat, Leng Chouli
 ## Options considered
 | Option                       | Weighted score (Task 2) | Pro | Con |
 |------------------------------|------------------------:|-----|-----|
-| A. Waterfall                 | 24 / 50                 | Simple milestone tracking and fits graded upfront documents. | Client sees working software only in week 13; late changes are costly. |
-| B. Incremental delivery      | 38 / 50                 | Delivers working slices early and lowers integration risk. | Assumes requirements per slice are mostly stable before coding begins. |
-| C. Scrum-style iterative     | 44 / 50                 | Absorbs changing requirements through short sprints and weekly client feedback. | Pure Scrum omits upfront SRS/UML milestones and a dedicated hardening week. |
+| A. Waterfall                 | 2.15                    | Simple milestone tracking and fits graded upfront documents. | Client sees working software only in week 13; late changes are costly. |
+| B. Incremental delivery      | 4.00                    | Delivers working slices early and lowers integration risk. | Assumes requirements per slice are mostly stable before coding begins. |
+| C. Scrum-style iterative     | 4.10                    | Absorbs changing requirements through short sprints and weekly client feedback. | Pure Scrum omits upfront SRS/UML milestones and a dedicated hardening week. |
 | D. No defined process        | n/a                     | Zero planning or ceremony overhead at the start. | High risk of unreviewed code, missed rules, last-minute integration failure, and uneven team workload. |
 
 ## Decision
@@ -62,5 +62,5 @@ flowchart TD
 - Bou Socheat, 2026-12-04: accepted
 - Be Sovanntheavathana, 2026-12-04: accepted
 - Leng Choulita, 2026-12-04: accepted
-- Sron lyfang, 2026-12-04: accepted
-- Sarim Sereyboth, 2026-12-04 accepted
+- Sron Lyfang, 2026-12-04: accepted
+- Sarim Sereyboth, 2026-12-04: accepted
