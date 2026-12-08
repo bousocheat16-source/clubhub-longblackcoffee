@@ -1,4 +1,4 @@
-# Process comparison · Team <name> · v1.0
+# Process comparison · Team <longblackcoffee> · v1.0
 
 Scale: 1 = fits Club Hub badly on this criterion, 5 = fits very well.
 
@@ -9,7 +9,7 @@ Scale: 1 = fits Club Hub badly on this criterion, 5 = fits very well.
 | Team experience         |     __ |        3 |          4 |          3 | We know sequential coding, but we have little Scrum practice and are new to CMake and GoogleTest.                            |
 | Deadline (week 14)      |     __ |        2 |          4 |          5 | 	Waterfall first works in week 13, while sprints give a demo-ready core by week 10.                            |
 | Risk                    |     __ |        2 |          4 |          4 | 	Offline check-in and CSV handling need early testing, which waterfall leaves to the end.                            |
-| **Weighted score**      |    100 |        2.15 |          4.00 |          4.10 |                               |
+| **Weighted score**      |    100 |          |            |            |                               |
 
 ## Why these weights
 - Requirements stability (__):
