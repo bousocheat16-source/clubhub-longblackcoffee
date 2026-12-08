@@ -18,7 +18,6 @@ Repository licence (Lab-03): MIT.
 | Monthly report               | std::format, fmt, hand-written output            | Build                    | Plain text/CSV output built from data we already load                                                                                                                                                                               | n/a                    | n/a            | n/a                                                                                   |
 | Logging                      | spdlog, std::clog                                | Defer                    | std::clog is enough for now, spdlog is the candidate if we need more                                                                                                                                                                | n/a                    | n/a            | n/a                                                                                   |
 
-
 ## Licence check
 
 Repository licence (Lab-03): MIT.
@@ -32,3 +31,19 @@ Repository licence (Lab-03): MIT.
 **Why they are compatible:** BSD-3-Clause is a permissive licence, like MIT. It lets us use, modify and redistribute the code inside a project under a different licence, as long as we keep the copyright notice and licence text, and do not use the authors' names to promote Club Hub. Nothing in it forces us to change our MIT licence or publish our own code under different terms.
 
 **What a GPL library would require:** if we linked a GPL library into Club Hub, the combined program would count as a derivative work. We would have to distribute the whole program under GPL terms and offer its source code to anyone who receives it, so MIT could no longer be the licence of the combined program. This also affects future student teams who fork Club Hub, because they would inherit the GPL obligations. That is why we only chose permissive libraries (BSD-3-Clause and MIT).
+
+
+## Verification
+
+Command, from a clean build folder:
+
+rm -rf build
+cmake -S . -B build && cmake --build build && ctest --test-dir build -C Debug --output-on-failure
+Environment: Windows, Visual Studio 18 2026 generator, MSVC 19.51.36260.0, CMake 4.5.0-rc1, 2026-12-08.
+
+14/14 Test #14: CsvSmokeTest.ReadsEventTitlesAndCapacities ..........   Passed    0.02 sec
+
+100% tests passed out of 14
+
+Total Test time (real) =   0.24 sec
+All 14 tests passed: 13 existing tests plus the smoke test `CsvSmokeTest.ReadsEventTitlesAndCapacities`, which reads two events from `tests/data/events.csv` through rapidcsv and checks a title and a capacity.
