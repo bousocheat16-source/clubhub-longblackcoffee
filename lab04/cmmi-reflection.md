@@ -1,8 +1,8 @@
-# CMMI reflection · Team <clubhub-longblackcoffee>
+# CMMI reflection · Team longblackcoffee
 
 ## Where we are today (level 1 — Initial) and the evidence
 
-Today our team operates at **CMMI Maturity Level 1 (Initial)**. Our work is driven by individual effort and ad-hoc coordination rather than an organization-wide or team-standardized set of managed processes. In `lab01/team-charter.md` and `lab01/problem-statement.md`, we established basic group norms, roles, and problem context, and in `lab02/application-type.md` we defined our core technical direction and quality attributes. However, we do not yet have tracked quantitative baselines for estimation accuracy, formal defect review checklists across all pull requests, or verified sprint velocity metrics from completed development sprints. Progress depends heavily on individual initiative and informal check-ins, which is typical at Level 1 when a project is still moving from planning into active implementation.
+Today our team operates at **CMMI Maturity Level 1 (Initial)**. Our work is driven by individual effort and ad-hoc coordination rather than an organization-wide or team-standardized set of managed processes. In `lab01/team-charter.md` and `lab01/problem-statement.md`, we established basic group norms, roles, and problem context, and in `lab02/adr-001-application-type.md` we defined our core technical direction and quality attributes. However, we do not yet have tracked quantitative baselines for estimation accuracy, formal defect review checklists across all pull requests, or verified sprint velocity metrics from completed development sprints. Progress depends heavily on individual initiative and informal check-ins, which is typical at Level 1 when a project is still moving from planning into active implementation.
 
 ## The practice area we adopt now and why
 
