@@ -1,4 +1,6 @@
-// tests/cancellation_rule_test.cpp Â· UT-12 verifies REQ-12 (module level)
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 longblackcoffee, ITC Club Hub contributors
+// tests/cancellation_rule_test.cpp · UT-12 verifies REQ-12 (module level)
 #include <gtest/gtest.h>
 #include "clubhub/CancellationPolicy.hpp"
 
@@ -25,4 +27,3 @@ TEST(CancellationPolicyTest, AllowsOneWeekBefore) {
 TEST(CancellationPolicyTest, RejectsAfterStart) {
     EXPECT_FALSE(canCancel(kStart + 1min, kStart));
 }
-
