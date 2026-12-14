@@ -1,5 +1,5 @@
 # User Stories · ITC Club Hub
-Version 0.1 · 2026-12-14 · Team <longblackcoffee>
+Version 0.1 · 2026-12-14 · Team longblackcoffee
 
 ## User Stories
 
@@ -84,4 +84,72 @@ Scenario: Cannot reduce capacity below current registrations
   Given Event "Arduino 101" has 25 Registered students
   When I try to update capacity to 20
   Then the update is rejected with "Capacity cannot be less than current registrations"
+
+### US-05 · Browse upcoming events
+**As a** student
+
+**I want** to browse all upcoming events across all clubs
+
+**so that** I can find activities that match my interests and schedule.
+
+Priority: TBD · Source: FR-06 · Size: TBD
+
+```gherkin
+Scenario: View list of upcoming events
+  Given there are 3 upcoming events and 2 past events in the system
+  When I browse upcoming events
+  Then I see the 3 upcoming events with title, club name, date, time, location, and remaining seats
+  And past events are excluded from the default list
+
+Scenario: Filter events by club
+  Given events exist for "Robotics Club" and "Music Club"
+  When I filter events by "Robotics Club"
+  Then only events hosted by "Robotics Club" are displayed
+
+### US-06 · View event details
+**As a** student
+
+**I want** to view the full description, capacity, and cancellation deadline of an event
+
+**so that** I can decide whether to register.
+
+Priority: TBD · Source: FR-06 · Size: TBD
+
+```gherkin
+Scenario: View details of an open event
+  Given Event "Arduino 101" has capacity 30 and 27 Registered students
+  When I view details for "Arduino 101"
+  Then I see the full description, location, and "3 seats remaining"
+
+Scenario: View details of a full event
+  Given Event "Hackathon Kickoff" has capacity 50 and 50 Registered students
+  When I view details for "Hackathon Kickoff"
+  Then I see "0 seats remaining (Full)"
+
+### US-07 · Register for an event
+**As a** student
+
+**I want** to register for an upcoming event with available capacity
+
+**so that** my seat is reserved.
+
+Priority: TBD · Source: FR-07, FR-08, FR-09 · Size: TBD
+
+```gherkin
+Scenario: Successful registration for an open future event
+  Given Event "Arduino 101" is in the future and has 3 seats remaining
+  And I am not already registered for "Arduino 101"
+  When I register for "Arduino 101" with my Student ID, name, and email
+  Then a Registration is created with status Registered
+  And remaining seats for "Arduino 101" decrease to 2
+
+Scenario: Prevent duplicate registration
+  Given I already have a Registration with status Registered for "Arduino 101"
+  When I attempt to register for "Arduino 101" again
+  Then the registration is rejected with "Student is already registered for this event"
+
+Scenario: Reject registration for a past event
+  Given Event "Orientation 2025" has a start date in the past
+  When I attempt to register for "Orientation 2025"
+  Then the registration is rejected with "Cannot register for past events"
 
