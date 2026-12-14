@@ -5,6 +5,7 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
 |---------|------|--------|--------|
 | 0.1 | 2026-12-14 | Leng Choulita | First draft from requirements.md |
 | 0.2 | 2026-12-14 | Leng Choulita | Section 1.1 - 3.2 |
+| 0.3 | 2026-12-14 | Sron Lyfang   | Section 3.5 |
 
 ## 1 Introduction
 ### 1.1 Purpose
@@ -129,6 +130,14 @@ Limitations: command-line interface only; CSV files instead of a database; weak 
   Category: Interaction capability · Source: Lab-02 QAS-03, UR-11 · Verification: test & inspection
 ### 3.4 Performance
 ### 3.5 Reliability
+- NFR-01a After a crash, the system shall be back in service within 5 minutes.
+  Priority: Must · Source: UR-11, Lab-02 QAS-01 · Verification: demonstration
+- NFR-01b The system shall be available at least 99.5 % of each calendar month.
+  Priority: Should · Source: UR-11, Lab-02 QAS-01 · Verification: analysis
+- NFR-01c If a crash interrupts a write, the system shall roll back the incomplete write so that 0 club, event or registration records are corrupted.
+  Priority: Must · Source: UR-11, Lab-02 QAS-01 · Verification: test
+- NFR-02b When the connection drops, the system shall keep recording check-ins locally and upload them, oldest first, once the connection returns, with 0 check-ins lost.
+  Priority: Must · Source: UR-10, Lab-02 QAS-02 · Verification: test
 ### 3.6 Security and privacy   (from the lab03 data inventory)
 ### 3.6 Security and privacy
 - NFR-04 The system shall block a client that sends more than 100 requests per minute and shall alert an administrator within 5 minutes of the block. *(number to confirm against Lab-02 QAS-04)*
