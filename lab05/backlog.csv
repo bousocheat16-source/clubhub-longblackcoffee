@@ -1,0 +1,19 @@
+id,title,role,moscow,points,value,sprint,fr_ids,issue
+US-01,Browse upcoming events,Student,Must,2,5,1,FR-04,TBD
+US-03,Cancel an event registration,Student,Must,3,5,1,FR-08,TBD
+US-04,Publish a club event,Club Leader,Must,3,5,1,FR-03,TBD
+US-02,Register for an event,Student,Must,5,5,1,FR-05 FR-06 FR-07,TBD
+US-05,Submit a new club registration,Club Leader,Must,2,4,1,FR-01,TBD
+US-06,Approve or reject a pending club,Administrator,Must,2,4,1,FR-02,TBD
+US-08,Persist data safely in CSV files,Administrator,Must,3,4,1,FR-13,TBD
+US-07,Check in registered students at the door,Organiser,Must,5,4,2,FR-09 FR-10,TBD
+US-09,Generate monthly club activity report,Administrator,Must,5,4,2,FR-12,TBD
+US-10,Join waiting list for a full event,Student,Should,8,4,2,FR-06,-
+US-13,Filter upcoming events by club or category,Student,Should,2,3,2,FR-04,-
+US-11,Receive 24-hour opt-in event reminder,Student,Should,3,3,2,FR-11,-
+US-12,Queue door check-ins offline when Wi-Fi drops,Organiser,Should,5,3,2,FR-09,-
+US-14,View aggregated attendance stats by faculty and year,Club Leader,Could,3,2,-,FR-12,-
+US-15,Export personal data and delete optional profile fields,Student,Could,3,2,-,FR-13,-
+US-16,Collect online ticket payments and membership fees,Club Leader,Won't,8,1,-,-,-
+US-17,Book campus rooms and facility schedules,Club Leader,Won't,8,1,-,-,-
+US-18,Real-time in-app group chat for club members,Student,Won't,8,1,-,-,-
