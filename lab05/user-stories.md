@@ -160,3 +160,22 @@ Scenario: Reject registration for a past event
   Then the registration is rejected with "Cannot register for past events"
 ```
 
+
+
+
+
+
+
+
+
+### INVEST Check
+
+| Criterion | US-01 · Register a club | US-07 · Register for an event | US-12 · Check in registered students at the door |
+| ----------|-------------------------|-------------------------------|--------------------------------------------------|
+| Independent| Can be implemented and tested first without depending on events or registrations.|Depends on an existing event (US-03), but can be tested independently with seed event data.| Depends on existing registrations (US-07), but can be tested using pre-populated registration records.|
+| Negotiable | The exact optional fields (e.g., club logo or social links) are flexible as long as name, description, and leader ID are captured.| The UI/CLI prompt layout is negotiable, while business rules (capacity, past date, no duplicates) are fixed.| Input method (manual Student ID entry vs. barcode scanner input) is negotiable for the CLI version.|
+| Valuable   | Establishes the root entity (Club) required for clubs to onboard onto ITC Club Hub.| Delivers the primary student value: replacing paper sign-ups with instant digital seat reservation.| Eliminates long entrance queues and replaces manual paper checklists with instant verification|
+| Estimable  | Clear inputs, uniqueness check, and Pending state transition make it straightforward to estimate | Domain model (Registration, RegistrationService::registerStudent) and 3 validation rules are well-defined. | Single lookup and status transition (Registered to CheckedIn) make effort predictable.|
+| Small      | Fits comfortably within the first half of Sprint 1 alongside club approval. | Sized at 5 story points; waiting list logic is separated into US-08 to keep this story focused.| Sized at 3 story points; attendance reporting and CSV export are separated into US-13 and US-14.|
+| Testable   | Pass/fail verified via Gherkin scenarios checking Pending creation and duplicate name rejection. | Pass/fail verified by testing valid registration, full capacity, duplicate ID, and past event dates.| Pass/fail verified by testing registered check-in, unregistered rejection, and duplicate scan rejection.|
+ 
