@@ -1,17 +1,22 @@
 req_id,source,story_ids,design_element,test_name,status
 FR-01,N-01,US-05,TBD (Lab-06),ClubService_SubmitsPendingClubRegistration,planned
-FR-02,N-01 N-05,US-06,TBD (Lab-06),ClubService_ApprovesOrRejectsPendingClub,planned
+FR-02a,N-01 N-05,US-06,TBD (Lab-06),ClubService_ApprovesOrRejectsPendingClub,planned
+FR-02b,N-01 N-05,US-06,TBD (Lab-06),ClubService_PersistsUpdatedClubStatus,planned
 FR-03,N-01 N-10 N-13,US-04,TBD (Lab-06),EventService_PublishesOnlyForApprovedClub,planned
 FR-04,N-02 N-14,US-01 US-13,TBD (Lab-06),EventService_ListsApprovedEventsChronologically,planned
 FR-05,N-03 N-11,US-02,TBD (Lab-06),RegistrationService_RejectsPastEvent,planned
 FR-06,N-03 N-11,US-02 US-10,TBD (Lab-06),RegistrationService_RejectsWhenEventFull,planned
 FR-07,N-03 N-11,US-02,TBD (Lab-06),RegistrationService_RejectsDuplicateRegistration,planned
-FR-08,N-04 N-11 N-12,US-03,TBD (Lab-06),CancellationPolicy_AllowsAtOrBefore24Hours,planned
-FR-09,N-06,US-07 US-12,TBD (Lab-06),CheckInService_ChecksInAndRejectsDuplicate,planned
+FR-08a,N-04 N-11 N-12,US-03,TBD (Lab-06),CancellationPolicy_AllowsAtOrBefore24Hours,planned
+FR-08b,N-04 N-11 N-12,US-03,TBD (Lab-06),RegistrationService_FreesSeatOnCancellation,planned
+FR-09a,N-06,US-07 US-12,TBD (Lab-06),CheckInService_SetsStatusToCheckedIn,planned
+FR-09b,N-06,US-07 US-12,TBD (Lab-06),CheckInService_RejectsDuplicateCheckIn,planned
 FR-10,N-06,US-07,TBD (Lab-06),CheckInService_ReportsLiveAttendanceCounts,planned
-FR-11,N-14,US-11,TBD (Lab-06),ReminderService_Generates24HourOptInReminder,planned
+FR-11a,N-14,US-11,TBD (Lab-06),ReminderService_SendsEmail24HoursBeforeStart,planned
+FR-11b,N-14,US-11,TBD (Lab-06),ReminderService_SendsSmsOnlyWhenOptedIn,planned
 FR-12,N-05 N-13,US-09 US-14,TBD (Lab-06),ReportService_GeneratesMonthlyClubActivityReport,planned
-FR-13,N-01 N-05 N-10 N-13,US-08 US-15,TBD (Lab-06),CsvRepository_PersistsAndNeutralisesFormulaPrefixes,planned
+FR-13a,N-01 N-05 N-10 N-13,US-08 US-15,TBD (Lab-06),CsvRepository_StoresEntitiesInCsvFiles,planned
+FR-13b,N-13,US-08 US-15,TBD (Lab-06),CsvExporter_NeutralisesFormulaPrefixes,planned
 NFR-01,Lab-02 QAS-01,-,TBD (Lab-06),CsvRepository_RollsBackIncompleteWrite,gap
 NFR-02,Lab-02 QAS-02,US-07 US-12,TBD (Lab-06),CheckInService_QueuesOfflineAndConfirmsUnderOneSecond,planned
 NFR-03,Lab-02 QAS-03,US-01 US-02,TBD (Lab-06),ConsoleOutput_HonoursNoColorEnvironmentVariable,planned

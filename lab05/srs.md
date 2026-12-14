@@ -3,16 +3,84 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
 
 | Version | Date | Author | Change |
 |---------|------|--------|--------|
-| 0.1 | 2026-10-12 | <name> | First draft from requirements.md |
+| 0.1 | 2026-12-14 | Leng Choulita | First draft from requirements.md |
 
 ## 1 Introduction
 ### 1.1 Purpose
+This document specifies what ITC Club Hub shall do and the qualities it shall have in release 1. It is written for the team (to build and test), the Product Owner (to accept the work), the instructor acting as client (to confirm it), and the partner team that reviews it.
+
 ### 1.2 Scope              (in scope / out of scope)
+ITC Club Hub lets student clubs of the Institute of Technology of Cambodia register, publish events, and manage registration, check-in and attendance. Release 1 is the C++20 core with a command-line front end and CSV file storage.
+
+In scope:
+- Club registration and administrator approval
+- Event publishing by approved clubs
+- Browsing events, registering and cancelling (24-hour rule)
+- Reminders, door check-in, attendance counts
+- Monthly activity report
+- Privacy and retention rules for student data
+
+Out of scope for release 1:
+- Online payments and membership fees
+- Room booking and campus facility scheduling
+- In-app chat between members
+- Waiting list for full events (Should, deferred to Sprint 2 if capacity allows)
+- Sharing student phone numbers with sponsors or any third party
+- Graphical web or mobile user interface (the course models it, but release 1 builds the CLI core)
+- Storing passwords (identity comes from the ITC student directory)
+
 ### 1.3 Product overview   (users, main functions, limitations)
+Users:
+- **Student** (about 3,000): browses events, registers, cancels, receives reminders.
+- **Club leader**: registers the club and publishes events.
+- **Organiser** (leader or helper): checks students in at the door and sees attendance.
+- **Administrator** (Student Affairs Office, 2 or 3 staff): approves clubs and reads the monthly report.
+
+Main functions: club registration and approval, event publishing, browsing, registration, cancellation, reminders, check-in, attendance, monthly report.
+
+Limitations: command-line interface only; CSV files instead of a database; weak or overloaded Wi-Fi at the door (about 1 Mbps, 200 arrivals in 10 minutes); the e-mail service and the ITC student directory are external systems that the team does not control.
+
 ### 1.4 Definitions        (at least 8 terms)
+| Term | Definition |
+|------|------------|
+| Club | A student club of ITC, with a name, category, description, leader and a `ClubStatus` (`Pending`, `Approved`, `Rejected`). |
+| Event | An activity published by an approved club, with title, start date and time, location, capacity and description. |
+| Student | A person with an ITC student ID confirmed by the student directory. |
+| Registration | The link between one student and one event, with a `RegistrationStatus` (`Registered`, `Cancelled`, `CheckedIn`, `Waitlisted`). |
+| Capacity | The maximum number of active registrations for an event. |
+| Active registration | A registration whose status is `Registered` or `CheckedIn`. |
+| Check-in | Marking a `Registered` student as present at the door, which sets `CheckedIn`. |
+| Organiser | A club leader or helper who performs check-in and sees attendance for the club's own events. |
+| Cancellation deadline | 24 hours before the event start; cancelling at exactly 24 h is allowed. |
+| Waiting list | A queue for full events (`Waitlisted`); not in release 1. |
+| Monthly activity report | A per-club summary of events, registrations and attendance for one calendar month. |
+| PII | Personal data: student ID, name, e-mail, phone, club membership, attendance. |
+
 ## 2 References            (lab01 to lab04 files, ISO/IEC/IEEE 29148:2018)
+- ISO/IEC/IEEE 29148:2018, Requirements engineering
+- ISO/IEC 25010:2023, Product quality model
+- lab01/problem-statement.md, lab01/stakeholder.md
+- lab02/quality-scenarios.md (QAS-01 to QAS-06)
+- lab03/data-inventory.md, lab03/retention-rules.md, lab03/privacy-notice.md
+- lab04/iteration-plan.md
+- lab05/requirements.md, lab05/conflicts.md (C1 to C3)
+  
 ## 3 Specific requirements
 ### 3.1 External interfaces   (CLI commands, CSV or JSON files)
+**Command line.** Exit codes: `0` success, `1` finished with skipped input lines, `2` unusable input or usage error.
+
+| Command | Purpose | Status |
+|---------|---------|--------|
+| `clubhub list-events [events.csv]` | List events sorted by start time; default file `data/events.csv` | Implemented |
+| `clubhub purge` | Delete or aggregate personal data per retention rules | Planned |
+| register, cancel, check-in, report commands | Names to be decided in Sprint 1 and 2 | Planned |
+
+**Files.**
+- `data/events.csv`: header `id,title,start,location,capacity`; `start` is `YYYY-MM-DD HH:MM`.
+- `students.csv`, `memberships.csv`, `registrations.csv`: as named in `lab03/retention-rules.md`; columns to be fixed when the data model is implemented.
+
+**External systems.** E-mail service (sends confirmations and reminders); ITC student directory (confirms that a student ID exists and returns name and e-mail).
+
 ### 3.2 Functions
 - FR-01 The system shall register a club with a unique name, category, description and leader student ID, and set its status to `Pending`.
   Priority: Must · Source: N-01, UR-01 · Verification: test
@@ -50,12 +118,69 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
   Priority: Must · Source: N-01, UR-03, UR-09 · Verification: inspection
 - FR-13b The system shall prefix any exported cell starting with `=`, `+`, `-` or `@` so a spreadsheet does not run it as a formula.
   Priority: Must · Source: N-13, UR-09 · Verification: test
+- FR-14 The system shall send a confirmation e-mail to the student's e-mail address after a registration is accepted.
+  Priority: Must · Source: Brief (e-mail service), UR-05 · Verification: test
+- FR-15 The system shall provide a `purge` command that deletes or aggregates personal data according to the retention rules in lab03/retention-rules.md.
+  Priority: Must · Source: Lab-03 retention rules, UR-11 · Verification: test
+  
 ### 3.3 Usability (interaction capability)
+- NFR-03 A first-time student user shall complete event discovery and registration in `<= 5` taps and `<= 60 s` without assistance (`>= 9 out of 10` test users succeeding on the first attempt), the planned UI   shall meet WCAG 2.2 Level AA (`>= 4.5:1` text contrast, `>= 3:1` UI contrast, `>= 24x24` CSS px targets), and CLI status output shall honour `NO_COLOR` / `--no-color` without relying on colour alone.
+  Category: Interaction capability · Source: Lab-02 QAS-03, UR-11 · Verification: test & inspection
 ### 3.4 Performance
 ### 3.5 Reliability
 ### 3.6 Security and privacy   (from the lab03 data inventory)
+### 3.6 Security and privacy
+- NFR-04 The system shall block a client that sends more than 100 requests per minute and shall alert an administrator within 5 minutes of the block. *(number to confirm against Lab-02 QAS-04)*
+  Priority: Must · Source: UR-11, Lab-02 QAS-04 · Verification: test
+- NFR-07 The system shall show the full studentId only to the administrator and to the owning student, show it masked (for example e2******7) in organiser lists and logs, delete it when the account is deleted, and remove it from backups within 30 days.
+  Priority: Must · Source: UR-11, Lab-03 studentId · Verification: test
+- NFR-08 The system shall show a student's name only to organisers (for check-in), administrators and the owning student, and delete it when the account is deleted.
+  Priority: Must · Source: UR-11, Lab-03 name · Verification: test
+- NFR-09 The system shall show a student's email only to the owning student and administrators, never write it to logs or organiser exports, and delete it when the account is deleted.
+  Priority: Must · Source: UR-11, Lab-03 email · Verification: test
+- NFR-10 The system shall collect phone only after an explicit opt-in, show it on no screen, make it readable only by the reminder sender, and delete it on withdrawal, after 6 months without a registration or check-in, or 6 months after graduation.
+  Priority: Must · Source: UR-11, C1, Lab-03 phone · Verification: test
+- NFR-11 The system shall show clubMemberships only to the owning student, their club leader and administrators, and delete the membership row when the student leaves the club.
+  Priority: Must · Source: UR-11, Lab-03 clubMemberships · Verification: test
+- NFR-12 The system shall show club leaders only event headcounts, show per-student check-ins only to administrators, and replace per-student check-in records by per-event totals at the end of each semester (week 15).
+  Priority: Must · Source: UR-11, Lab-03 attendance · Verification: test
+- NFR-13 The system shall collect facultyAndYear only by opt-in, show club leaders only aggregated figures, and delete it when the student clears it or the account is deleted.
+  Priority: Should · Source: UR-11, Lab-03 facultyAndYear · Verification: test
+
 ### 3.7 Design constraints
 ## 4 Verification             (method per requirement id)
+| Id | Method | How |
+|----|--------|-----|
+| FR-01, FR-02a/b, FR-03 | test | Unit tests for ClubStatus changes and publish refusal for a Pending club |
+| FR-04 | test | Load data/events.csv; check order and fields |
+| FR-05, FR-06, FR-07 | test | One test each: past event, full event, duplicate registration |
+| FR-08a, FR-08b | test | Tests at 24 h, 24 h minus 1 s and 24 h plus 1 s; seat count after cancel |
+| FR-09a, FR-09b, FR-10 | test | Check-in of registered, unregistered and already checked-in student; counts |
+| FR-11a, FR-11b, FR-14 | test | Fake e-mail/SMS sender records what was sent and to whom |
+| FR-12 | test | Fixed data for one month; compare report totals |
+| FR-13a | inspection | Open the CSV files after a run |
+| FR-13b | test | Export cells starting with =, +, -, @ |
+| FR-15 | test | Run purge on test data; use the "how to verify" column of lab03/retention-rules.md |
+| NFR-02a, NFR-03a, NFR-01a | demonstration/test | Load script for 200 check-ins; usability test with 10 students; crash and restart |
+| NFR-01b | analysis | Uptime log over the month |
+| NFR-01c, NFR-02b, NFR-03b, NFR-04, NFR-07 to NFR-13 | test | As written in each requirement |
+| NFR-05, NFR-06, DC-01 to DC-04 | inspection/demonstration | Code review; clean build on three systems |
+
 ## 5 Appendices
 ### 5.1 Assumptions and dependencies
+- Release 1 does not call the real ITC student directory; students come from a local students.csv whose IDs are assumed valid.
+- The e-mail service is reachable when confirmations and reminders are sent.
+- The device clock of the organiser's phone is correct enough to order offline check-ins.
+- Priorities in this SRS are provisional until the MoSCoW decision with the client in task 5.
+- Dependencies: rapidcsv and GoogleTest (see THIRD_PARTY_NOTICES.md).
+
 ### 5.2 Glossary
+| Abbreviation | Meaning |
+|--------------|---------|
+| SRS | Software requirements specification |
+| UR / FR / NFR | User / functional / non-functional requirement |
+| QAS | Quality attribute scenario (Lab-02) |
+| DC | Design constraint |
+| CLI | Command-line interface |
+| PII | Personal data (see 1.4) |
+| MoSCoW | Must / Should / Could / Won't priority scheme |
