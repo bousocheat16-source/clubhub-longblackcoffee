@@ -124,6 +124,8 @@ Limitations: command-line interface only; CSV files instead of a database; weak 
   Priority: Must · Source: Lab-03 retention rules, UR-11 · Verification: test
   
 ### 3.3 Usability (interaction capability)
+- NFR-03 A first-time student user shall complete event discovery and registration in `<= 5` taps and `<= 60 s` without assistance (`>= 9 out of 10` test users succeeding on the first attempt), the planned UI   shall meet WCAG 2.2 Level AA (`>= 4.5:1` text contrast, `>= 3:1` UI contrast, `>= 24x24` CSS px targets), and CLI status output shall honour `NO_COLOR` / `--no-color` without relying on colour alone.
+  Category: Interaction capability · Source: Lab-02 QAS-03, UR-11 · Verification: test & inspection
 ### 3.4 Performance
 ### 3.5 Reliability
 ### 3.6 Security and privacy   (from the lab03 data inventory)
