@@ -128,21 +128,59 @@ Limitations: command-line interface only; CSV files instead of a database; weak 
   Category: Interaction capability · Source: Lab-02 QAS-03, UR-11 · Verification: test & inspection
 ### 3.4 Performance
 ### 3.5 Reliability
-### 3.5 Reliability
-- NFR-01a After a crash, the system shall be back in service within 5 minutes.
-  Priority: Must · Source: UR-11, Lab-02 QAS-01 · Verification: demonstration
-- NFR-01b The system shall be available at least 99.5 % of each calendar month.
-  Priority: Should · Source: UR-11, Lab-02 QAS-01 · Verification: analysis
-- NFR-01c If a crash interrupts a write, the system shall roll back the incomplete write so that 0 club, event or registration records are corrupted.
-  Priority: Must · Source: UR-11, Lab-02 QAS-01 · Verification: test
-- NFR-02b When the connection drops, the system shall keep recording check-ins locally and upload them, oldest first, once the connection returns, with 0 check-ins lost.
-  Priority: Must · Source: UR-10, Lab-02 QAS-02 · Verification: test
 ### 3.6 Security and privacy   (from the lab03 data inventory)
+### 3.6 Security and privacy
+- NFR-04 The system shall block a client that sends more than 100 requests per minute and shall alert an administrator within 5 minutes of the block. *(number to confirm against Lab-02 QAS-04)*
+  Priority: Must · Source: UR-11, Lab-02 QAS-04 · Verification: test
+- NFR-07 The system shall show the full studentId only to the administrator and to the owning student, show it masked (for example e2******7) in organiser lists and logs, delete it when the account is deleted, and remove it from backups within 30 days.
+  Priority: Must · Source: UR-11, Lab-03 studentId · Verification: test
+- NFR-08 The system shall show a student's name only to organisers (for check-in), administrators and the owning student, and delete it when the account is deleted.
+  Priority: Must · Source: UR-11, Lab-03 name · Verification: test
+- NFR-09 The system shall show a student's email only to the owning student and administrators, never write it to logs or organiser exports, and delete it when the account is deleted.
+  Priority: Must · Source: UR-11, Lab-03 email · Verification: test
+- NFR-10 The system shall collect phone only after an explicit opt-in, show it on no screen, make it readable only by the reminder sender, and delete it on withdrawal, after 6 months without a registration or check-in, or 6 months after graduation.
+  Priority: Must · Source: UR-11, C1, Lab-03 phone · Verification: test
+- NFR-11 The system shall show clubMemberships only to the owning student, their club leader and administrators, and delete the membership row when the student leaves the club.
+  Priority: Must · Source: UR-11, Lab-03 clubMemberships · Verification: test
+- NFR-12 The system shall show club leaders only event headcounts, show per-student check-ins only to administrators, and replace per-student check-in records by per-event totals at the end of each semester (week 15).
+  Priority: Must · Source: UR-11, Lab-03 attendance · Verification: test
+- NFR-13 The system shall collect facultyAndYear only by opt-in, show club leaders only aggregated figures, and delete it when the student clears it or the account is deleted.
+  Priority: Should · Source: UR-11, Lab-03 facultyAndYear · Verification: test
+
 ### 3.7 Design constraints
 ## 4 Verification             (method per requirement id)
+| Id | Method | How |
+|----|--------|-----|
+| FR-01, FR-02a/b, FR-03 | test | Unit tests for ClubStatus changes and publish refusal for a Pending club |
+| FR-04 | test | Load data/events.csv; check order and fields |
+| FR-05, FR-06, FR-07 | test | One test each: past event, full event, duplicate registration |
+| FR-08a, FR-08b | test | Tests at 24 h, 24 h minus 1 s and 24 h plus 1 s; seat count after cancel |
+| FR-09a, FR-09b, FR-10 | test | Check-in of registered, unregistered and already checked-in student; counts |
+| FR-11a, FR-11b, FR-14 | test | Fake e-mail/SMS sender records what was sent and to whom |
+| FR-12 | test | Fixed data for one month; compare report totals |
+| FR-13a | inspection | Open the CSV files after a run |
+| FR-13b | test | Export cells starting with =, +, -, @ |
+| FR-15 | test | Run purge on test data; use the "how to verify" column of lab03/retention-rules.md |
+| NFR-02a, NFR-03a, NFR-01a | demonstration/test | Load script for 200 check-ins; usability test with 10 students; crash and restart |
+| NFR-01b | analysis | Uptime log over the month |
+| NFR-01c, NFR-02b, NFR-03b, NFR-04, NFR-07 to NFR-13 | test | As written in each requirement |
+| NFR-05, NFR-06, DC-01 to DC-04 | inspection/demonstration | Code review; clean build on three systems |
+
 ## 5 Appendices
 ### 5.1 Assumptions and dependencies
-- Release 1 does not call the real ITC student directory. Students are read from a local `students.csv`, and the IDs in it are assumed to be valid. Connecting the directory is future work.
-- The e-mail service is reachable when confirmations and reminders are sent; the system does not retry beyond what FR-11a and FR-14 state.
+- Release 1 does not call the real ITC student directory; students come from a local students.csv whose IDs are assumed valid.
+- The e-mail service is reachable when confirmations and reminders are sent.
+- The device clock of the organiser's phone is correct enough to order offline check-ins.
+- Priorities in this SRS are provisional until the MoSCoW decision with the client in task 5.
+- Dependencies: rapidcsv and GoogleTest (see THIRD_PARTY_NOTICES.md).
 
 ### 5.2 Glossary
+| Abbreviation | Meaning |
+|--------------|---------|
+| SRS | Software requirements specification |
+| UR / FR / NFR | User / functional / non-functional requirement |
+| QAS | Quality attribute scenario (Lab-02) |
+| DC | Design constraint |
+| CLI | Command-line interface |
+| PII | Personal data (see 1.4) |
+| MoSCoW | Must / Should / Could / Won't priority scheme |
