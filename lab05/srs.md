@@ -128,6 +128,15 @@ Limitations: command-line interface only; CSV files instead of a database; weak 
   Category: Interaction capability · Source: Lab-02 QAS-03, UR-11 · Verification: test & inspection
 ### 3.4 Performance
 ### 3.5 Reliability
+### 3.5 Reliability
+- NFR-01a After a crash, the system shall be back in service within 5 minutes.
+  Priority: Must · Source: UR-11, Lab-02 QAS-01 · Verification: demonstration
+- NFR-01b The system shall be available at least 99.5 % of each calendar month.
+  Priority: Should · Source: UR-11, Lab-02 QAS-01 · Verification: analysis
+- NFR-01c If a crash interrupts a write, the system shall roll back the incomplete write so that 0 club, event or registration records are corrupted.
+  Priority: Must · Source: UR-11, Lab-02 QAS-01 · Verification: test
+- NFR-02b When the connection drops, the system shall keep recording check-ins locally and upload them, oldest first, once the connection returns, with 0 check-ins lost.
+  Priority: Must · Source: UR-10, Lab-02 QAS-02 · Verification: test
 ### 3.6 Security and privacy   (from the lab03 data inventory)
 ### 3.7 Design constraints
 ## 4 Verification             (method per requirement id)
