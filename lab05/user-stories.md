@@ -21,6 +21,7 @@ Scenario: Duplicate club name rejected
   Given a club named "Robotics Club" already exists
   When I register "Robotics Club" with description "Another club" and my student ID
   Then the registration is rejected with "Club name already exists"
+```
 
 ### US-02 · Approve or reject a club
 **As an** administrator
@@ -43,6 +44,7 @@ Scenario: Reject a pending club
   When I reject "Gaming Society" with reason "Missing faculty advisor"
   Then the Club status becomes Rejected
   And the club cannot publish events
+```
 
 ### US-03 · Publish an event
 **As a** club leader
@@ -64,6 +66,7 @@ Scenario: Unapproved club cannot publish an event
   Given my Club "New Debate Club" has status Pending
   When I attempt to publish an event "Intro Debate"
   Then the action is rejected with "Only approved clubs can publish events"
+```
 
 ### US-04 · Edit an upcoming event
 **As a** club leader
@@ -84,6 +87,7 @@ Scenario: Cannot reduce capacity below current registrations
   Given Event "Arduino 101" has 25 Registered students
   When I try to update capacity to 20
   Then the update is rejected with "Capacity cannot be less than current registrations"
+```
 
 ### US-05 · Browse upcoming events
 **As a** student
@@ -105,6 +109,7 @@ Scenario: Filter events by club
   Given events exist for "Robotics Club" and "Music Club"
   When I filter events by "Robotics Club"
   Then only events hosted by "Robotics Club" are displayed
+```
 
 ### US-06 · View event details
 **As a** student
@@ -125,6 +130,7 @@ Scenario: View details of a full event
   Given Event "Hackathon Kickoff" has capacity 50 and 50 Registered students
   When I view details for "Hackathon Kickoff"
   Then I see "0 seats remaining (Full)"
+```
 
 ### US-07 · Register for an event
 **As a** student
@@ -152,4 +158,5 @@ Scenario: Reject registration for a past event
   Given Event "Orientation 2025" has a start date in the past
   When I attempt to register for "Orientation 2025"
   Then the registration is rejected with "Cannot register for past events"
+```
 
