@@ -15,10 +15,10 @@ Interviewer: Bou Socheat (Product Owner) · Notes: Be Sovanntheavathana · Time:
 ## Context (5 min)
 1. **Bou Socheat:** Walk me through the last event your club organised, from announcing it to wrapping up after the doors closed.
 2. **Bou Socheat:** What usually goes wrong on the day of an event or during sign-ups today?
-3. **Be Sovanntheavathana:**
+3. **Be Sovanntheavathana:** How do you track who has registered, cancelled, or shown up when sign-ups happen across different tools or spreadsheets?
 
 ## Needs (8 min)
-4. **Be Sovanntheavathana:** 
+4. **Be Sovanntheavathana:** What happens after an event ends when you need to pull attendance numbers or share a summary with your club leadership?
 5. **Leng Choulita:**
 6. **Leng Choulita:** 
 7. **Sarim Sereyboth:** 
