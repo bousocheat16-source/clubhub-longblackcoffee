@@ -3,73 +3,84 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
 
 | Version | Date | Author | Change |
 |---------|------|--------|--------|
-| 0.1 | 2026-10-12 | Team longblackcoffee | First draft from requirements.md |
-| 1.0 | 2026-12-14 | Team longblackcoffee | Completed introduction, interfaces, NFRs, verification matrix, and glossary |
+| 0.1 | 2026-12-14 | Leng Choulita | First draft from requirements.md |
 
 ## 1 Introduction
 
 ### 1.1 Purpose
-This Software Requirements Specification (SRS) defines the functional behaviour, quality attributes, privacy constraints, and verification criteria for **ITC Club Hub (Release 1)**. It serves as the baseline agreement between the client (TA / Instructor acting as Club President and Organiser) and Development Team `longblackcoffee` for UML modelling (`Lab-06`), C++20 implementation (`Sprint 1`–`Sprint 2`), and acceptance testing.
+This document specifies what ITC Club Hub shall do and the qualities it shall have in release 1. It is written for the team (to build and test), the Product Owner (to accept the work), the instructor acting as client (to confirm it), and the partner team that reviews it.
 
-### 1.2 Scope
-- **In scope (Release 1 — C++20 core & CLI + planned web/PWA UI):**
-  - Student club registration (`Pending` status) and administrator approval/rejection (`Approved` / `Rejected`).
-  - Event creation and chronological listing for `Approved` clubs only.
-  - Student event registration enforcing positive capacity, no duplicate registrations, and future start times.
-  - Student registration cancellation enforcing the 24-hour cutoff (`start - now >= 24h`) and immediate seat release.
-  - Venue door check-in (`Registered` → `CheckedIn`), duplicate scan rejection, and live attendance counts.
-  - Automated 24-hour advance reminders (email for registered students; SMS only for students who opted in).
-  - Monthly activity reporting with aggregated attendance counts per club.
-  - CSV file persistence with formula-injection protection and GDPR/Lab-03 data minimisation, masking, and retention rules.
-- **Out of scope (Release 1):**
-  - Online ticket payments or club membership fee collection.
-  - Campus room booking and facility scheduling (handled externally by ITC administration).
-  - Real-time in-app group chat (clubs use existing Telegram channels).
-  - Direct integration with the live ITC student database (simulated via local CSV datasets in Release 1).
+### 1.2 Scope              (in scope / out of scope)
+ITC Club Hub lets student clubs of the Institute of Technology of Cambodia register, publish events, and manage registration, check-in and attendance. Release 1 is the C++20 core with a command-line front end and CSV file storage.
 
-### 1.3 Product overview
-- **User classes:**
-  - **Student:** Discovers upcoming events from approved clubs, registers for seats, cancels at least 24 hours before start, and manages optional SMS/profile preferences.
-  - **Club Leader:** Registers a new club for admin approval and publishes events once the club is `Approved`.
-  - **Event Organiser:** Checks registered students in at the venue door and monitors live registered, checked-in, and remaining seat counts.
-  - **Administrator:** Approves or rejects pending clubs, generates monthly activity reports across all clubs, and executes retention purges (`clubhub purge`).
-- **Limitations:** Release 1 delivers the core domain logic and accessible CLI in C++20 backed by CSV files (`data/*.csv`), while the web/PWA interface is modelled in Figma (`ADR-001`). Offline door check-in requires syncing the event roster before entering areas without venue Wi-Fi.
+In scope:
+- Club registration and administrator approval
+- Event publishing by approved clubs
+- Browsing events, registering and cancelling (24-hour rule)
+- Reminders, door check-in, attendance counts
+- Monthly activity report
+- Privacy and retention rules for student data
 
-### 1.4 Definitions
-- **Approved Club:** A student club reviewed and set to `Approved` by an Administrator, granting permission to publish events.
-- **Pending Club:** A newly submitted club awaiting Administrator review; cannot publish events yet.
-- **Active Registration:** A student booking in status `Registered` (or `CheckedIn`) that occupies one seat toward an event's capacity.
-- **Checked-In (`CheckedIn`):** Terminal registration state recorded when an Event Organiser scans or verifies a registered student at the event door.
-- **Cutoff Window (`24 h`):** The minimum lead time (`start - now >= 24h`) required for a student to cancel an active registration.
-- **CSV Injection:** A spreadsheet vulnerability where exported cells starting with `=`, `+`, `-`, or `@` are executed as formulas unless prefixed with `'`.
-- **PII (Personally Identifiable Information):** Data identifying an individual student (`studentId`, `name`, `email`, `phone`, `clubMemberships`, `attendance`, `facultyAndYear`).
-- **Masking:** Partial redaction of identifiers on screens and logs (e.g., `e20990417` rendered as `e2******7`).
-- **Pseudonymisation:** Replacing direct student identifiers with a keyed one-way hash when computing repeat attendance statistics so individuals are not exposed.
-- **MoSCoW:** Prioritisation classification separating requirements into *Must*, *Should*, *Could*, and *Won't* have for Release 1.
+Out of scope for release 1:
+- Online payments and membership fees
+- Room booking and campus facility scheduling
+- In-app chat between members
+- Waiting list for full events (Should, deferred to Sprint 2 if capacity allows)
+- Sharing student phone numbers with sponsors or any third party
+- Graphical web or mobile user interface (the course models it, but release 1 builds the CLI core)
+- Storing passwords (identity comes from the ITC student directory)
 
-## 2 References
-- `lab01/problem-statement.md` (v0.1) and `lab01/stakeholder.md` (v0.1)
-- `lab02/adr-001-application-type.md` (v1.0), `lab02/context-diagram.mmd`, and `lab02/quality-scenarios.md` (v1.0)
-- `lab03/data-inventory.md` (v2.0), `lab03/retention-rules.md`, `lab03/cli-output-rules.md`, `lab03/accessibility-checklist.md` (v0.1), and `lab03/licence-decision.md`
-- `lab04/iteration-plan.md` and `lab04/v-model-trace.md`
-- `lab05/interview-script.md` (v0.1), `lab05/requirements.md` (v1.0), and `lab05/conflicts.md` (v1.0)
-- ISO/IEC/IEEE 29148:2018 — *Systems and software engineering — Life cycle processes — Requirements engineering*
-- ISO/IEC 25010:2023 — *Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model*
-- W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA
+### 1.3 Product overview   (users, main functions, limitations)
+Users:
+- **Student** (about 3,000): browses events, registers, cancels, receives reminders.
+- **Club leader**: registers the club and publishes events.
+- **Organiser** (leader or helper): checks students in at the door and sees attendance.
+- **Administrator** (Student Affairs Office, 2 or 3 staff): approves clubs and reads the monthly report.
 
+Main functions: club registration and approval, event publishing, browsing, registration, cancellation, reminders, check-in, attendance, monthly report.
+
+Limitations: command-line interface only; CSV files instead of a database; weak or overloaded Wi-Fi at the door (about 1 Mbps, 200 arrivals in 10 minutes); the e-mail service and the ITC student directory are external systems that the team does not control.
+
+### 1.4 Definitions        (at least 8 terms)
+| Term | Definition |
+|------|------------|
+| Club | A student club of ITC, with a name, category, description, leader and a `ClubStatus` (`Pending`, `Approved`, `Rejected`). |
+| Event | An activity published by an approved club, with title, start date and time, location, capacity and description. |
+| Student | A person with an ITC student ID confirmed by the student directory. |
+| Registration | The link between one student and one event, with a `RegistrationStatus` (`Registered`, `Cancelled`, `CheckedIn`, `Waitlisted`). |
+| Capacity | The maximum number of active registrations for an event. |
+| Active registration | A registration whose status is `Registered` or `CheckedIn`. |
+| Check-in | Marking a `Registered` student as present at the door, which sets `CheckedIn`. |
+| Organiser | A club leader or helper who performs check-in and sees attendance for the club's own events. |
+| Cancellation deadline | 24 hours before the event start; cancelling at exactly 24 h is allowed. |
+| Waiting list | A queue for full events (`Waitlisted`); not in release 1. |
+| Monthly activity report | A per-club summary of events, registrations and attendance for one calendar month. |
+| PII | Personal data: student ID, name, e-mail, phone, club membership, attendance. |
+
+## 2 References            (lab01 to lab04 files, ISO/IEC/IEEE 29148:2018)
+- ISO/IEC/IEEE 29148:2018, Requirements engineering
+- ISO/IEC 25010:2023, Product quality model
+- lab01/problem-statement.md, lab01/stakeholder.md
+- lab02/quality-scenarios.md (QAS-01 to QAS-06)
+- lab03/data-inventory.md, lab03/retention-rules.md, lab03/privacy-notice.md
+- lab04/iteration-plan.md
+- lab05/requirements.md, lab05/conflicts.md (C1 to C3)
+  
 ## 3 Specific requirements
+### 3.1 External interfaces   (CLI commands, CSV or JSON files)
+**Command line.** Exit codes: `0` success, `1` finished with skipped input lines, `2` unusable input or usage error.
 
-### 3.1 External interfaces
-- **Command-Line Interface (CLI):**
-  - Invoked via `clubhub <command> [arguments] [--no-color]` (e.g., `list-events`, `register`, `cancel`, `checkin`, `approve-club`, `report`, `purge`).
-  - Formats all dates and times in ISO 24-hour format (`YYYY-MM-DD HH:MM`).
-  - Prints status labels in brackets (`[REGISTERED]`, `[CANCELLED]`, `[CHECKED IN]`, `[WAITLISTED]`), disables ANSI colours when `NO_COLOR` is set or `--no-color` is passed, writes errors (`what`, `why`, `Next step`) to `std::cerr`, and returns non-zero exit codes (`1` or `2`) on failure.
-- **File / CSV Storage Interfaces:**
-  - UTF-8 comma-separated files stored under `data/` (`clubs.csv`, `events.csv`, `students.csv`, `memberships.csv`, `registrations.csv`), parsed cleanly with both LF (`\n`) and CRLF (`\r\n`) line endings.
-- **Planned External Services (Context Diagram):**
-  - **E-mail Service:** Delivers registration confirmations, cancellation notices, and 24-hour reminders.
-  - **SMS Gateway (Opt-In):** Delivers 24-hour SMS reminders strictly for students with active SMS consent.
-  - **ITC Student Directory:** Validates student IDs during account setup.
+| Command | Purpose | Status |
+|---------|---------|--------|
+| `clubhub list-events [events.csv]` | List events sorted by start time; default file `data/events.csv` | Implemented |
+| `clubhub purge` | Delete or aggregate personal data per retention rules | Planned |
+| register, cancel, check-in, report commands | Names to be decided in Sprint 1 and 2 | Planned |
+
+**Files.**
+- `data/events.csv`: header `id,title,start,location,capacity`; `start` is `YYYY-MM-DD HH:MM`.
+- `students.csv`, `memberships.csv`, `registrations.csv`: as named in `lab03/retention-rules.md`; columns to be fixed when the data model is implemented.
+
+**External systems.** E-mail service (sends confirmations and reminders); ITC student directory (confirms that a student ID exists and returns name and e-mail).
 
 ### 3.2 Functions
 - FR-01 The system shall register a club with a unique name, category, description and leader student ID, and set its status to `Pending`.
@@ -108,7 +119,11 @@ This Software Requirements Specification (SRS) defines the functional behaviour,
   Priority: Must · Source: N-01, UR-03, UR-09 · Verification: inspection
 - FR-13b The system shall prefix any exported cell starting with `=`, `+`, `-` or `@` so a spreadsheet does not run it as a formula.
   Priority: Must · Source: N-13, UR-09 · Verification: test
-
+- FR-14 The system shall send a confirmation e-mail to the student's e-mail address after a registration is accepted.
+  Priority: Must · Source: Brief (e-mail service), UR-05 · Verification: test
+- FR-15 The system shall provide a `purge` command that deletes or aggregates personal data according to the retention rules in lab03/retention-rules.md.
+  Priority: Must · Source: Lab-03 retention rules, UR-11 · Verification: test
+  
 ### 3.3 Usability (interaction capability)
 - NFR-03 A first-time student user shall complete event discovery and registration in `<= 5` taps and `<= 60 s` without assistance (`>= 9 out of 10` test users succeeding on the first attempt), the planned UI shall meet WCAG 2.2 Level AA (`>= 4.5:1` text contrast, `>= 3:1` UI contrast, `>= 24x24` CSS px targets), and CLI status output shall honour `NO_COLOR` / `--no-color` without relying on colour alone.
   Category: Interaction capability · Source: Lab-02 QAS-03, UR-11 · Verification: test & inspection
@@ -184,8 +199,8 @@ This Software Requirements Specification (SRS) defines the functional behaviour,
 ## 5 Appendices
 
 ### 5.1 Assumptions and dependencies
-- **Dependencies:** C++20 compiler (GCC 13+, Clang 16+, or MSVC 19.38+), CMake `>= 3.28`, `googletest v1.17.0` (BSD-3-Clause), and `rapidcsv v9.09` (BSD-3-Clause).
-- **Assumptions:** Organisers sync the event roster over campus Wi-Fi before moving to a door area with weak connectivity; system clocks on server and CLI hosts are synchronised via NTP.
+- Release 1 does not call the real ITC student directory. Students are read from a local `students.csv`, and the IDs in it are assumed to be valid. Connecting the directory is future work.
+- The e-mail service is reachable when confirmations and reminders are sent; the system does not retry beyond what FR-11a and FR-14 state.
 
 ### 5.2 Glossary
 - **CLI:** Command-Line Interface (`clubhub` executable).
