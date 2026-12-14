@@ -1,27 +1,4 @@
 # Interview script · ITC Club Hub
-<<<<<<< HEAD
-Version 0.1 · 2026-10-05 · Team <name>
-Client role(s): club president, organiser
-Goals: 1. ...  2. ...  3. ...
-Interviewer: <PO> · Notes: <name> · Time: <name>
-
-## Opening (2 min)
-- Thank the client, explain the purpose, ask permission to take notes
-
-## Context (5 min)
-1. Walk me through the last event your club organised.
-2. ...
-
-## Needs (8 min)
-3. ...
-
-## Probing (3 min)
-- "You said *quick*: how many seconds is quick?"
-
-## Wrap-up (2 min)
-- What should we have asked but did not?
-- Summarise the top three needs; agree how to send follow-up questions
-=======
 Version 0.1 · 2026-12-14 · Team longblackcoffee
 Client role(s): Club President, Organiser
 Goals:
@@ -62,4 +39,3 @@ Interviewer: Bou Socheat (Product Owner) · Notes: Be Sovanntheavathana · Time:
 12. *(Whole team)* What is one important thing about running a club event that we should have asked you today, but did not?
 - Summarise the top three needs heard during the interview and check that the client agrees.
 - Confirm where to send follow-up open questions (GitHub issue labelled `question` or Telegram/class channel) and thank the client.
->>>>>>> 89c7787 (elictate interview)
