@@ -23,8 +23,8 @@ Interviewer: Bou Socheat (Product Owner) · Notes: Be Sovanntheavathana · Time:
 6. **Leng Choulita:**: Tell me about a time an event had more people than seats, or far fewer than you expected. What happened?
 7. **Sarim Sereyboth:** 
 8. **Sarim Sereyboth:** ? **(Quality: Speed)**
-9. **Sron Lyfang:**  **(Quality: Devices & Offline/Wi-Fi)**
-10. **Sron Lyfang:** **(Quality: Usability/Reminders)**
+9. **Sron Lyfang:**: What devices do your organizers usually bring to check students in at the door and what happens to your process when the hall Wifi or signal drops? 
+10. **Sron Lyfang:**:How do you currently remind registered students before an event starts, and what makes a check-in or sign-up tool easy enough for a new organiser to use without training?
 11. **Bou Socheat**: What information about each student do you feel you need to collect for registration and check-in, and why? **Type: Personal Data**
 
 ## Probing (3 min)
