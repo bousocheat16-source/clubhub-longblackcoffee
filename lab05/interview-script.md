@@ -19,8 +19,8 @@ Interviewer: Bou Socheat (Product Owner) · Notes: Be Sovanntheavathana · Time:
 
 ## Needs (8 min)
 4. **Be Sovanntheavathana:** What happens after an event ends when you need to pull attendance numbers or share a summary with your club leadership?
-5. **Leng Choulita:**
-6. **Leng Choulita:** 
+5. **Leng Choulita:**: How do you decide how many people an event can take?
+6. **Leng Choulita:**: Tell me about a time an event had more people than seats, or far fewer than you expected. What happened?
 7. **Sarim Sereyboth:** 
 8. **Sarim Sereyboth:** ? **(Quality: Speed)**
 9. **Sron Lyfang:**  **(Quality: Devices & Offline/Wi-Fi)**
