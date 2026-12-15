@@ -161,9 +161,62 @@ Scenario: Reject registration for a past event
 ```
 
 
+### US-11 · Receive an event reminder
+**As a** student
+**I want** to receive a reminder before a registered event begins
+**so that** I do not forget to attend.
+Priority: TBD · Source: FR-13 · Size: TBD
+```gherkin
+Scenario: Reminder generated for registered student 24 hours prior
+  Given I have a Registration with status Registered for "Arduino 101"
+  And the current time reaches 24 hours before "Arduino 101" starts
+  When the reminder process runs
+  Then a reminder notification is generated for my email with event title, time, and location
 
+Scenario: No reminder sent for cancelled registration
+  Given my Registration for "Arduino 101" has status Cancelled
+  When the reminder process runs
+  Then no reminder notification is generated for me
+```
 
+### US-12 · Check in registered students at the door
+**As an** organiser
+**I want** to check in students at the event entrance using their Student ID
+**so that** we record accurate attendance and verify registration.
+Priority: TBD · Source: FR-14 · Size: TBD
+``` gherkin
+Scenario: Check in a registered student
+  Given Student "e20230001" has a Registration with status Registered for "Arduino 101"
+  When I check in "e20230001" for "Arduino 101"
+  Then the Registration status changes to CheckedIn
+  And the system displays "Check-in confirmed"
 
+Scenario: Reject check-in for unregistered student
+  Given Student "e20239999" has no Registration for "Arduino 101"
+  When I attempt to check in "e20239999" for "Arduino 101"
+  Then the check-in is rejected with "Student is not registered for this event"
+
+Scenario: Prevent duplicate check-in
+  Given Student "e20230001" already has status CheckedIn for "Arduino 101"
+  When I attempt to check in "e20230001" again
+  Then the check-in is rejected with "Student is already checked in"
+```
+### US-13 · View real-time event attendance
+**As an** organiser
+**I want** to view the list of registered and checked-in students for my event
+**so that** I know how many people have arrived versus total registrations.
+Priority: TBD · Source: FR-15 · Size: TBD
+``` gherkin
+Scenario: View attendance summary for an event
+  Given Event "Arduino 101" has 25 Registered students and 18 CheckedIn students
+  When I view attendance for "Arduino 101"
+  Then I see "Checked in: 18 / 25" and the list of student names and IDs with statuses
+
+Scenario: Organiser cannot view attendance for another club's event
+  Given I am an organiser for "Robotics Club"
+  When I attempt to view attendance for "Music Club" event "Jazz Night"
+  Then access is denied with "Permission denied: not an organiser for this event"
+```
 
 
 
