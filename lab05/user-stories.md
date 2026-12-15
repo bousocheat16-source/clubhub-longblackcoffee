@@ -4,8 +4,10 @@ Version 0.1 · 2026-12-14 · Team longblackcoffee
 ## User Stories
 
 ### US-01 · Register a club
-**As a** club leader 
-**I want** to register my club with a name and description 
+**As a** club leader
+
+**I want** to register my club with a name and description
+
 **so that** it can be reviewed and approved to publish events.
 
 Priority: TBD · Source: FR-01 · Size: TBD
@@ -160,12 +162,15 @@ Scenario: Reject registration for a past event
   Then the registration is rejected with "Cannot register for past events"
 ```
 
-
 ### US-11 · Receive an event reminder
 **As a** student
+
 **I want** to receive a reminder before a registered event begins
+
 **so that** I do not forget to attend.
+
 Priority: TBD · Source: FR-13 · Size: TBD
+
 ```gherkin
 Scenario: Reminder generated for registered student 24 hours prior
   Given I have a Registration with status Registered for "Arduino 101"
@@ -181,10 +186,14 @@ Scenario: No reminder sent for cancelled registration
 
 ### US-12 · Check in registered students at the door
 **As an** organiser
+
 **I want** to check in students at the event entrance using their Student ID
+
 **so that** we record accurate attendance and verify registration.
+
 Priority: TBD · Source: FR-14 · Size: TBD
-``` gherkin
+
+```gherkin
 Scenario: Check in a registered student
   Given Student "e20230001" has a Registration with status Registered for "Arduino 101"
   When I check in "e20230001" for "Arduino 101"
@@ -201,12 +210,17 @@ Scenario: Prevent duplicate check-in
   When I attempt to check in "e20230001" again
   Then the check-in is rejected with "Student is already checked in"
 ```
+
 ### US-13 · View real-time event attendance
 **As an** organiser
+
 **I want** to view the list of registered and checked-in students for my event
+
 **so that** I know how many people have arrived versus total registrations.
+
 Priority: TBD · Source: FR-15 · Size: TBD
-``` gherkin
+
+```gherkin
 Scenario: View attendance summary for an event
   Given Event "Arduino 101" has 25 Registered students and 18 CheckedIn students
   When I view attendance for "Arduino 101"
@@ -218,17 +232,75 @@ Scenario: Organiser cannot view attendance for another club's event
   Then access is denied with "Permission denied: not an organiser for this event"
 ```
 
+### US-14 · Export event attendance list
+**As an** organiser
 
+**I want** to export the final attendance list of my event to CSV
 
+**so that** I can submit proof of participation for club records.
+
+Priority: TBD · Source: FR-15 · Size: TBD
+
+```gherkin
+Scenario: Export attendance CSV after event
+  Given Event "Arduino 101" has completed with 20 CheckedIn and 5 Registered (no-show) students
+  When I export attendance for "Arduino 101"
+  Then a CSV file is generated containing Student ID, Name, Email, and RegistrationStatus
+
+Scenario: Export for event with zero registrations
+  Given Event "Workshop X" has 0 registrations
+  When I export attendance for "Workshop X"
+  Then a CSV file with only headers is generated and a warning "No attendance records found" is shown
+```
+
+### US-15 · Generate monthly club activity report
+**As an** administrator
+
+**I want** to generate a monthly activity report across all approved clubs
+
+**so that** the Student Affairs Office can evaluate club engagement and budget requests.
+
+Priority: TBD · Source: FR-16 · Size: TBD
+
+```gherkin
+Scenario: Generate monthly report with event and attendance totals
+  Given "Robotics Club" hosted 2 events in October with 45 total CheckedIn students
+  And "Music Club" hosted 1 event in October with 30 total CheckedIn students
+  When I generate the activity report for October
+  Then the report lists each club, number of events held, total registrations, and total checked-in attendees
+
+Scenario: Generate report for a month with no events
+  Given no events were held in August
+  When I generate the activity report for August
+  Then the report displays "0 events held" across all clubs
+```
+
+### US-16 · Audit club status and compliance
+**As an** administrator
+
+**I want** to view all clubs grouped by their approval status (Pending, Approved, Rejected)
+
+**so that** I can follow up on overdue reviews or inactive clubs.
+
+Priority: TBD · Source: FR-02, FR-16 · Size: TBD
+
+```gherkin
+Scenario: Filter clubs by status
+  Given there are 2 Pending clubs, 10 Approved clubs, and 1 Rejected club
+  When I view the club directory filtered by Pending
+  Then only the 2 Pending clubs are displayed
+
+Scenario: Suspend an approved club
+  Given "Robotics Club" has status Approved
+  When I change its status to Rejected due to policy violation
+  Then "Robotics Club" can no longer publish new events
+```
 
 ### INVEST Check
 
 | Criterion | US-01 · Register a club | US-07 · Register for an event | US-12 · Check in registered students at the door |
 | ----------|-------------------------|-------------------------------|--------------------------------------------------|
-| Independent| Can be implemented and tested first without depending on events or registrations.|Depends on an existing event (US-03), but can be tested independently with seed event data.| Depends on existing registrations (US-07), but can be tested using pre-populated registration records.|
-| Negotiable | The exact optional fields (e.g., club logo or social links) are flexible as long as name, description, and leader ID are captured.| The UI/CLI prompt layout is negotiable, while business rules (capacity, past date, no duplicates) are fixed.| Input method (manual Student ID entry vs. barcode scanner input) is negotiable for the CLI version.|
-| Valuable   | Establishes the root entity (Club) required for clubs to onboard onto ITC Club Hub.| Delivers the primary student value: replacing paper sign-ups with instant digital seat reservation.| Eliminates long entrance queues and replaces manual paper checklists with instant verification|
-| Estimable  | Clear inputs, uniqueness check, and Pending state transition make it straightforward to estimate | Domain model (Registration, RegistrationService::registerStudent) and 3 validation rules are well-defined. | Single lookup and status transition (Registered to CheckedIn) make effort predictable.|
-| Small      | Fits comfortably within the first half of Sprint 1 alongside club approval. | Sized at 5 story points; waiting list logic is separated into US-08 to keep this story focused.| Sized at 3 story points; attendance reporting and CSV export are separated into US-13 and US-14.|
-| Testable   | Pass/fail verified via Gherkin scenarios checking Pending creation and duplicate name rejection. | Pass/fail verified by testing valid registration, full capacity, duplicate ID, and past event dates.| Pass/fail verified by testing registered check-in, unregistered rejection, and duplicate scan rejection.|
- 
+| Independent | Can be implemented and tested first without depending on events or registrations. | Depends on an existing event (US-03), but can be tested independently with seed event data. | Depends on existing registrations (US-07), but can be tested using pre-populated registration records. |
+| Negotiable | The exact optional fields (e.g., club logo or social links) are flexible as long as name, description, and leader ID are captured. | The UI/CLI prompt layout is negotiable, while business rules (capacity, past date, no duplicates) are fixed. | Input method (manual Student ID entry vs. barcode scanner input) is negotiable for the CLI version. |
+| Valuable | Establishes the root entity (Club) required for clubs to onboard onto ITC Club Hub. | Delivers the primary student value: replacing paper sign-ups with instant digital seat reservation. | Eliminates long entrance queues and replaces manual paper checklists with instant verification. |
+| Estimable | Clear inputs, uniqueness check, and Pending state transition make it straightforward to estimate. | Domain model (Registration, RegistrationService
