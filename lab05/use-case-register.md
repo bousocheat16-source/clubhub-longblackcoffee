@@ -1,8 +1,5 @@
-### 2. `lab05/use-case-register.md`
-
-```markdown
 # UC-02 · Register for an event
-Version 0.1 · 2026-12-14 · Team <longblackcoffee>
+Version 1.0 · 2026-12-15 · Team longblackcoffee
 
 - **Primary actor:** Student
 - **Level:** User goal
@@ -39,7 +36,7 @@ Version 0.1 · 2026-12-14 · Team <longblackcoffee>
 
 - **4a. The event is at full capacity:**
   1. At step 4, the system finds that the number of `Registered` students equals the event's maximum capacity (0 seats remaining).
-  2. The system informs the student that the event is full and offers the option to join the waiting list (extends to **US-08**).
+  2. The system informs the student that the event is full and offers the option to join the waiting list (extends to **US-10**).
   3. If the student declines (or waiting list is unavailable), the system displays `"Registration failed: event is at full capacity"` and terminates without creating a `Registration`.
 
 - **5a. Missing or invalid student details:**
@@ -55,13 +52,14 @@ Version 0.1 · 2026-12-14 · Team <longblackcoffee>
 
 ```mermaid
 flowchart TD
-    Start([Student selects Register with details]) --> CheckFuture{Event start time<br/>in the future?}
+    Start([Student selects Register with details]) --> CheckFuture{"Event start time<br/>in the future?"}
     CheckFuture -- No --> ErrPast[Reject: Event is in the past] --> EndFail([End: No registration])
-    CheckFuture -- Yes --> CheckDup{Student already<br/>registered?}
+    CheckFuture -- Yes --> CheckDup{"Student already<br/>registered?"}
     CheckDup -- Yes --> ErrDup[Reject: Duplicate registration] --> EndFail
-    CheckDup -- No --> CheckCap{Available seats<br/>> 0?}
+    CheckDup -- No --> CheckCap{"Available seats > 0?"}
     CheckCap -- No --> OfferWaitlist[Inform event full /<br/>Offer waiting list] --> EndFail
-    CheckCap -- Yes --> CheckFields{Valid ID, name,<br/>and email?}
+    CheckCap -- Yes --> CheckFields{"Valid ID, name,<br/>and email?"}
     CheckFields -- No --> ErrFields[Show field validation error] --> Start
     CheckFields -- Yes --> SaveReg[Create Registration: Registered<br/>Decrement remaining seats]
     SaveReg --> Confirm[Display registration confirmation] --> EndSuccess([End: Registered])
+```
