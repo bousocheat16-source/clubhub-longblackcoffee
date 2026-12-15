@@ -10,6 +10,10 @@ Version 1.0 · 2026-12-14 · Team longblackcoffee
 | `backlog.csv` | Prioritised product backlog with MoSCoW classes, planning-poker story points (max 8 SP), business value (1–5), sprint assignment, FR mapping, and issue tracking |
 | `traceability.csv` | Requirements traceability matrix covering every FR and NFR from `requirements.md` with sources, user stories, design elements (`TBD (Lab-06)`), planned GoogleTest names, and gap status |
 | `README.md` | Record of Lab-05 deliverables, reused inputs, Must share calculation, value-vs-effort quadrant chart, traceability gaps, and change log |
+| `prototype/index.html` | Clickable five-screen HTML prototype (`#events`, `#event-e01`, `#confirm-e01`, `#event-e02`, `#my-registrations`) |
+| `prototype-validation.md` | Think-aloud usability validation script, two external participant walkthroughs (`U1`, `U2`), and findings table (`F1`–`F3`) |
+| `change-requests/CR-001.md` | Approved change request to display the 24-hour cancellation deadline (`start - 24 h`) before registration (`FR-04`, `FR-08a`) |
+| `change-requests/CR-002.md` | Approved change request to display `FULL · join waiting list` when 0 seats remain (`FR-04`, `FR-06`) |
 
 > **Note:** `srs.md` and `user-stories.md` will be added to `lab05/` separately by the team; `backlog.csv` and `traceability.csv` are aligned with `requirements.md` (`FR-01`–`FR-13`, `NFR-01`–`NFR-13`) and use `TBD` placeholders in `backlog.csv` until the Must GitHub issues are created.
 
@@ -79,4 +83,5 @@ Rows in `lab05/traceability.csv` without a mapped user story or GoogleTest unit 
 
 | Date | Version | What changed | Who |
 |------|---------|--------------|-----|
+| 2026-12-15 | 1.1 | Added `prototype/index.html`, `prototype-validation.md`, `CR-001.md`, and `CR-002.md`; applied CR-001 and CR-002 to `srs.md` (`srs-v1.1`), `backlog.csv`, and `traceability.csv` | Scrum Master (Be Sovanntheavathana), PO (Bou Socheat) & Team longblackcoffee |
 | 2026-12-14 | 1.0 | Added `backlog.csv` (MoSCoW, planning-poker points, sprints), `traceability.csv` (26 FR/NFR rows with planned GoogleTest names and gaps), and `README.md` (files table, reused inputs, Must share, quadrant chart, gaps, change log) | Product Owner (Bou Socheat) & Team longblackcoffee |

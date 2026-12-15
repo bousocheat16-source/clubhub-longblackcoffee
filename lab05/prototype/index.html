@@ -1,0 +1,74 @@
+<!-- lab05/prototype/index.html · open index.html#events -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Club Hub prototype</title>
+  <style>
+    body { font-family: sans-serif; margin: 1.5rem; }
+    nav { max-width: 360px; margin-bottom: 0.75rem; font-size: 0.9rem; }
+    section {
+      display: none;
+      max-width: 360px;
+      padding: 1rem;
+      border: 1px solid #999;
+    }
+    section:target { display: block; }
+    .meta { color: #333; font-size: 0.9rem; }
+    .badge { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#events">Upcoming events</a> ·
+    <a href="#my-registrations">My registrations (1)</a>
+  </nav>
+
+  <section id="events">
+    <h1>Upcoming events</h1>
+    <p>
+      <a href="#event-e01">Arduino 101 · Thu 15 Oct 17:00</a><br>
+      <span class="meta">Robotics Club · Room F-201 · 3 places left</span>
+    </p>
+    <p>
+      <a href="#event-e02">Hackathon kickoff · FULL · join waiting list</a><br>
+      <span class="meta">Tech Club · Auditorium A · 0 places left</span>
+    </p>
+  </section>
+
+  <section id="event-e01">
+    <h2>Arduino 101</h2>
+    <p class="meta">Robotics Club · Thu 15 Oct 2026, 17:00 · Room F-201 · 3 places left</p>
+    <p>Hands-on introduction to microcontrollers, wiring, and sensors.</p>
+    <p class="meta"><strong>Free cancellation until:</strong> Wed 14 Oct 2026, 17:00 (24 hours before start)</p>
+    <p><a href="#confirm-e01">Register</a> · <a href="#events">Back</a></p>
+  </section>
+
+  <section id="confirm-e01">
+    <h2>Registration confirmed</h2>
+    <p class="badge">Status: Registered</p>
+    <p>Arduino 101 · Thu 15 Oct 2026, 17:00 · Room F-201</p>
+    <p class="meta">Confirmation sent to your ITC e-mail. Free cancellation until Wed 14 Oct 2026, 17:00.</p>
+    <p><a href="#my-registrations">View my registrations</a> · <a href="#events">Back to events</a></p>
+  </section>
+
+  <section id="event-e02">
+    <h2>Hackathon kickoff</h2>
+    <p class="meta">Tech Club · Fri 16 Oct 2026, 18:00 · Auditorium A · 0 places left (FULL)</p>
+    <p>Team formation and problem-statement briefing for the semester hackathon.</p>
+    <p class="meta">This event is at full capacity. Waiting list is deferred to Sprint 2.</p>
+    <p><a href="#events">Join waiting list (Sprint 2)</a> · <a href="#events">Back</a></p>
+  </section>
+
+  <section id="my-registrations">
+    <h2>My registrations</h2>
+    <p>
+      <strong>Arduino 101</strong> · Registered<br>
+      <span class="meta">Thu 15 Oct 2026, 17:00 · Room F-201</span><br>
+      <span class="meta">Cancel before Wed 14 Oct 2026, 17:00</span><br>
+      <a href="#events">Cancel registration</a>
+    </p>
+    <p><a href="#events">Back to events</a></p>
+  </section>
+</body>
+</html>

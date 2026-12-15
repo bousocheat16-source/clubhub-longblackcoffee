@@ -9,6 +9,8 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
 | 0.4 | 2026-12-14 | Sarim Sereyboth   | Section 3.7 |
 | 0.5 | 2026-12-14 | Be Sovanntheavathana   | Section 3.4 |
 | 0.6 | 2026-12-14 | Leng Choulita | Section 3.6, 4 - 5.2 |
+| 1.0 | 2026-12-14 | Team longblackcoffee | Baseline SRS v1.0 |
+| 1.1 | 2026-12-15 | Be Sovanntheavathana | Applied CR-001 and CR-002 from prototype validation: FR-04 includes 24-hour cancellation deadline and FULL status label |
 
 ## 1 Introduction
 ### 1.1 Purpose
@@ -95,8 +97,8 @@ Limitations: command-line interface only; CSV files instead of a database; weak 
   Priority: Must · Source: N-01, N-05, UR-02 · Verification: test
 - FR-03 The system shall accept an event (title, start date and time, location, capacity greater than 0, description) only from a club with status `Approved`.
   Priority: Must · Source: N-01, N-10, N-13, UR-03 · Verification: test
-- FR-04 The system shall list all published events of approved clubs in chronological order, each with title, date and time, location, remaining seats and description.
-  Priority: Must · Source: N-02, N-14, UR-04 · Verification: test
+- FR-04 The system shall list all published events of approved clubs in chronological order, each with title, date and time, location, remaining seats (showing `FULL · join waiting list` when 0 seats remain), 24-hour cancellation deadline (`start - 24 h`), and description.
+  Priority: Must · Source: N-02, N-14, UR-04, CR-001, CR-002 · Verification: test
 - FR-05 The system shall reject a registration for an event whose start time is not later than the current time.
   Priority: Must · Source: N-03, N-11, UR-05 · Verification: test
 - FR-06 The system shall reject a registration when the number of active registrations equals the event capacity.
