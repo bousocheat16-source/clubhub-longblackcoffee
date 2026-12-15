@@ -158,6 +158,15 @@ Limitations: command-line interface only; CSV files instead of a database; weak 
   Priority: Should · Source: UR-11, Lab-03 facultyAndYear · Verification: test
 
 ### 3.7 Design constraints
+- DC-01 The core shall be written in C++20, in namespace clubhub, using the class and enum names of the brief (Club, Event, Student, Registration, RegistrationService, ClubStatus, RegistrationStatus).
+- DC-02 The project shall build with CMake (cmake -S . -B build) with the layout CMakeLists.txt, src/, include/clubhub/, tests/.
+- DC-03 Data shall be stored in CSV files; there shall be no database server.
+- DC-04 The user interface for release 1 shall be a command-line program.
+- NFR-05 Adding a new RegistrationStatus shall take less than 2 person-days, change fewer than 4 files in include/clubhub/ and src/, and change 0 CLI entry-point files.
+  Priority: Should · Source: UR-11, Lab-02 QAS-05 · Verification: inspection
+- NFR-06 The project shall build with 0 errors on Windows, macOS and Ubuntu Linux, with setup taking under 2 hours.
+  Priority: Should · Source: UR-11, Lab-02 QAS-06 · Verification: demonstration
+  
 ## 4 Verification             (method per requirement id)
 | Id | Method | How |
 |----|--------|-----|
