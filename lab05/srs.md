@@ -9,6 +9,7 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
 | 0.4 | 2026-12-14 | Sarim Sereyboth   | Section 3.7 |
 | 0.5 | 2026-12-14 | Be Sovanntheavathana   | Section 3.4 |
 | 0.6 | 2026-12-14 | Leng Choulita | Section 3.6, 4 - 5.2 |
+| 0.7 | 2026-12-14 | Bou Socheat | Section 3.3 |
 | 1.0 | 2026-12-14 | Team longblackcoffee | Baseline SRS v1.0 |
 | 1.1 | 2026-12-15 | Be Sovanntheavathana | Applied CR-001 and CR-002 from prototype validation: FR-04 includes 24-hour cancellation deadline and FULL status label |
 
