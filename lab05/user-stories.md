@@ -1,306 +1,225 @@
 # User Stories · ITC Club Hub
-Version 0.1 · 2026-12-14 · Team longblackcoffee
+Version 1.1 · 2026-12-15 · Team longblackcoffee
 
 ## User Stories
 
-### US-01 · Register a club
+### US-01 · Browse upcoming events
+**As a** student
+**I want** to browse all published upcoming events from approved clubs in chronological order with remaining seats and cancellation deadlines
+**so that** I can discover campus activities and check rules before registering.
+Priority: Must · Source: FR-04 · Size: 2
+
+```gherkin
+Scenario: Approved club events appear in chronological order with deadlines
+  Given club "Robotics Club" has status Approved with event "Intro to ROS" on "2026-11-10 14:00"
+  And club "AI Society" has status Approved with event "LLM Workshop" on "2026-11-08 09:00"
+  And club "Unverified Club" has status Pending with event "Secret Meetup" on "2026-11-07 10:00"
+  When a student lists upcoming events
+  Then "LLM Workshop" is listed before "Intro to ROS"
+  And "Secret Meetup" is not shown
+  And each event shows title, date and time, location, remaining seats, cancellation deadline (start - 24 h), and description
+
+Scenario: Full event shows explicit full and waiting-list indicator
+  Given approved event "Hackathon kickoff" has capacity 50 and 50 Registered students
+  When a student lists upcoming events
+  Then "Hackathon kickoff" displays "FULL · join waiting list" and 0 remaining seats
+```
+
+### US-02 · Register for an event
+**As a** student
+**I want** to register for an upcoming event with available seats and receive a confirmation email
+**so that** my place is reserved without overbooking or duplicate entries.
+Priority: Must · Source: FR-05, FR-06, FR-07, FR-14 · Size: 5
+
+```gherkin
+Scenario: Successful registration reserves a seat and sends confirmation
+  Given event "E001" starts in the future with capacity 30 and 29 active registrations
+  And student "e20250046" is not registered for "E001"
+  When student "e20250046" registers for "E001"
+  Then the Registration status is Registered
+  And remaining seats for "E001" becomes 0
+  And a confirmation e-mail is sent to the student's e-mail address
+
+Scenario: Registration rejected when event is full
+  Given event "E001" has capacity 30 and 30 active registrations
+  When student "e20250099" attempts to register for "E001"
+  Then the registration is rejected with "Event is full"
+  And active registrations remain 30
+
+Scenario: Registration rejected for duplicate booking or past event
+  Given student "e20250046" already has status Registered for "E001"
+  When student "e20250046" attempts to register again for "E001"
+  Then the registration is rejected with "Already registered"
+  And registering for an event whose start time is in the past is rejected with "Event has already started"
+```
+
+### US-03 · Cancel an event registration
+**As a** student
+**I want** to cancel my active registration up to 24 hours before the event starts
+**so that** my seat is freed for another student while organisers keep a reliable headcount.
+Priority: Must · Source: FR-08a, FR-08b · Size: 3
+
+```gherkin
+Scenario: Cancellation at exactly 24 hours before start succeeds
+  Given event "E001" starts on "2026-11-07 14:00:00" with 10 remaining seats
+  And student "e20250046" has status Registered for "E001"
+  When student "e20250046" cancels at "2026-11-06 14:00:00"
+  Then the Registration status becomes Cancelled
+  And remaining seats for "E001" becomes 11
+
+Scenario: Cancellation 1 second past the 24-hour boundary is rejected
+  Given event "E001" starts on "2026-11-07 14:00:00" with 10 remaining seats
+  And student "e20250046" has status Registered for "E001"
+  When student "e20250046" attempts to cancel at "2026-11-06 14:00:01"
+  Then the cancellation is rejected with "Cancellation closed 24 hours before start"
+  And the Registration status remains Registered
+  And remaining seats remain 10
+```
+
+### US-04 · Publish a club event
 **As a** club leader
-
-**I want** to register my club with a name and description
-
-**so that** it can be reviewed and approved to publish events.
-
-Priority: TBD · Source: FR-01 · Size: TBD
+**I want** to publish a new event with title, date/time, location, positive capacity, and description once my club is approved
+**so that** students can immediately see and register for our activity.
+Priority: Must · Source: FR-03 · Size: 3
 
 ```gherkin
-Scenario: New club registration is pending
-  Given no club named "Robotics Club" exists
-  When I register "Robotics Club" with description "Building autonomous robots" and my student ID
-  Then the Club status is set to Pending
-  And the administrator sees "Robotics Club" in the pending approval list
+Scenario: Approved club publishes a valid event
+  Given club "Robotics Club" has status Approved
+  When the club leader publishes "Git Workshop" on "2026-11-12 15:00" at "Room J603" with capacity 40
+  Then the Event is saved and appears in the public upcoming events list
 
-Scenario: Duplicate club name rejected
-  Given a club named "Robotics Club" already exists
-  When I register "Robotics Club" with description "Another club" and my student ID
-  Then the registration is rejected with "Club name already exists"
+Scenario: Pending or rejected club cannot publish an event
+  Given club "New Club" has status Pending
+  When the club leader attempts to publish an event with capacity 30
+  Then the request is rejected with "Only Approved clubs can publish events"
+  And no Event is created
 ```
 
-### US-02 · Approve or reject a club
-**As an** administrator
-
-**I want** to approve or reject pending club registrations
-
-**so that** only legitimate student clubs can publish events on the platform.
-
-Priority: TBD · Source: FR-02 · Size: TBD
-
-```gherkin
-Scenario: Approve a pending club
-  Given a Club "Robotics Club" has status Pending
-  When I approve "Robotics Club"
-  Then the Club status becomes Approved
-  And the club leader can now publish events
-
-Scenario: Reject a pending club
-  Given a Club "Gaming Society" has status Pending
-  When I reject "Gaming Society" with reason "Missing faculty advisor"
-  Then the Club status becomes Rejected
-  And the club cannot publish events
-```
-
-### US-03 · Publish an event
+### US-05 · Submit a new club registration
 **As a** club leader
-
-**I want** to publish an event with title, date, time, location, capacity, and description
-
-**so that** students can discover and register for my club's activity.
-
-Priority: TBD · Source: FR-03, FR-04 · Size: TBD
+**I want** to submit a new club registration with a unique name, category, description, and my student ID
+**so that** the administration can review and approve my club.
+Priority: Must · Source: FR-01 · Size: 2
 
 ```gherkin
-Scenario: Approved club publishes a valid future event
-  Given my Club "Robotics Club" has status Approved
-  When I publish an event "Arduino 101" for a future date with capacity 30 in "Room F-201"
-  Then the Event is saved and visible to students
-  And available seats equal 30
+Scenario: New club is created in Pending status
+  Given no club named "CyberSec ITC" exists
+  When I register "CyberSec ITC" with category "Technology", a description, and student ID "e20250046"
+  Then the Club is saved with ClubStatus Pending
+  And the administrator sees "CyberSec ITC" in the pending approval list
 
-Scenario: Unapproved club cannot publish an event
-  Given my Club "New Debate Club" has status Pending
-  When I attempt to publish an event "Intro Debate"
-  Then the action is rejected with "Only approved clubs can publish events"
+Scenario: Duplicate club name is rejected
+  Given a club named "CyberSec ITC" already exists
+  When I attempt to register "CyberSec ITC"
+  Then the registration is rejected with "Club name already used"
 ```
 
-### US-04 · Edit an upcoming event
-**As a** club leader
-
-**I want** to update the location or description of my upcoming event
-
-**so that** registered students have accurate event details.
-
-Priority: TBD · Source: FR-05 · Size: TBD
-
-```gherkin
-Scenario: Update event location before start time
-  Given I own an upcoming Event "Arduino 101" in "Room F-201"
-  When I update the location to "Auditorium A"
-  Then the Event location is updated to "Auditorium A"
-
-Scenario: Cannot reduce capacity below current registrations
-  Given Event "Arduino 101" has 25 Registered students
-  When I try to update capacity to 20
-  Then the update is rejected with "Capacity cannot be less than current registrations"
-```
-
-### US-05 · Browse upcoming events
-**As a** student
-
-**I want** to browse all upcoming events across all clubs
-
-**so that** I can find activities that match my interests and schedule.
-
-Priority: TBD · Source: FR-06 · Size: TBD
-
-```gherkin
-Scenario: View list of upcoming events
-  Given there are 3 upcoming events and 2 past events in the system
-  When I browse upcoming events
-  Then I see the 3 upcoming events with title, club name, date, time, location, and remaining seats
-  And past events are excluded from the default list
-
-Scenario: Filter events by club
-  Given events exist for "Robotics Club" and "Music Club"
-  When I filter events by "Robotics Club"
-  Then only events hosted by "Robotics Club" are displayed
-```
-
-### US-06 · View event details
-**As a** student
-
-**I want** to view the full description, capacity, and cancellation deadline of an event
-
-**so that** I can decide whether to register.
-
-Priority: TBD · Source: FR-06 · Size: TBD
-
-```gherkin
-Scenario: View details of an open event
-  Given Event "Arduino 101" has capacity 30 and 27 Registered students
-  When I view details for "Arduino 101"
-  Then I see the full description, location, and "3 seats remaining"
-
-Scenario: View details of a full event
-  Given Event "Hackathon Kickoff" has capacity 50 and 50 Registered students
-  When I view details for "Hackathon Kickoff"
-  Then I see "0 seats remaining (Full)"
-```
-
-### US-07 · Register for an event
-**As a** student
-
-**I want** to register for an upcoming event with available capacity
-
-**so that** my seat is reserved.
-
-Priority: TBD · Source: FR-07, FR-08, FR-09 · Size: TBD
-
-```gherkin
-Scenario: Successful registration for an open future event
-  Given Event "Arduino 101" is in the future and has 3 seats remaining
-  And I am not already registered for "Arduino 101"
-  When I register for "Arduino 101" with my Student ID, name, and email
-  Then a Registration is created with status Registered
-  And remaining seats for "Arduino 101" decrease to 2
-
-Scenario: Prevent duplicate registration
-  Given I already have a Registration with status Registered for "Arduino 101"
-  When I attempt to register for "Arduino 101" again
-  Then the registration is rejected with "Student is already registered for this event"
-
-Scenario: Reject registration for a past event
-  Given Event "Orientation 2025" has a start date in the past
-  When I attempt to register for "Orientation 2025"
-  Then the registration is rejected with "Cannot register for past events"
-```
-
-### US-11 · Receive an event reminder
-**As a** student
-
-**I want** to receive a reminder before a registered event begins
-
-**so that** I do not forget to attend.
-
-Priority: TBD · Source: FR-13 · Size: TBD
-
-```gherkin
-Scenario: Reminder generated for registered student 24 hours prior
-  Given I have a Registration with status Registered for "Arduino 101"
-  And the current time reaches 24 hours before "Arduino 101" starts
-  When the reminder process runs
-  Then a reminder notification is generated for my email with event title, time, and location
-
-Scenario: No reminder sent for cancelled registration
-  Given my Registration for "Arduino 101" has status Cancelled
-  When the reminder process runs
-  Then no reminder notification is generated for me
-```
-
-### US-12 · Check in registered students at the door
-**As an** organiser
-
-**I want** to check in students at the event entrance using their Student ID
-
-**so that** we record accurate attendance and verify registration.
-
-Priority: TBD · Source: FR-14 · Size: TBD
-
-```gherkin
-Scenario: Check in a registered student
-  Given Student "e20230001" has a Registration with status Registered for "Arduino 101"
-  When I check in "e20230001" for "Arduino 101"
-  Then the Registration status changes to CheckedIn
-  And the system displays "Check-in confirmed"
-
-Scenario: Reject check-in for unregistered student
-  Given Student "e20239999" has no Registration for "Arduino 101"
-  When I attempt to check in "e20239999" for "Arduino 101"
-  Then the check-in is rejected with "Student is not registered for this event"
-
-Scenario: Prevent duplicate check-in
-  Given Student "e20230001" already has status CheckedIn for "Arduino 101"
-  When I attempt to check in "e20230001" again
-  Then the check-in is rejected with "Student is already checked in"
-```
-
-### US-13 · View real-time event attendance
-**As an** organiser
-
-**I want** to view the list of registered and checked-in students for my event
-
-**so that** I know how many people have arrived versus total registrations.
-
-Priority: TBD · Source: FR-15 · Size: TBD
-
-```gherkin
-Scenario: View attendance summary for an event
-  Given Event "Arduino 101" has 25 Registered students and 18 CheckedIn students
-  When I view attendance for "Arduino 101"
-  Then I see "Checked in: 18 / 25" and the list of student names and IDs with statuses
-
-Scenario: Organiser cannot view attendance for another club's event
-  Given I am an organiser for "Robotics Club"
-  When I attempt to view attendance for "Music Club" event "Jazz Night"
-  Then access is denied with "Permission denied: not an organiser for this event"
-```
-
-### US-14 · Export event attendance list
-**As an** organiser
-
-**I want** to export the final attendance list of my event to CSV
-
-**so that** I can submit proof of participation for club records.
-
-Priority: TBD · Source: FR-15 · Size: TBD
-
-```gherkin
-Scenario: Export attendance CSV after event
-  Given Event "Arduino 101" has completed with 20 CheckedIn and 5 Registered (no-show) students
-  When I export attendance for "Arduino 101"
-  Then a CSV file is generated containing Student ID, Name, Email, and RegistrationStatus
-
-Scenario: Export for event with zero registrations
-  Given Event "Workshop X" has 0 registrations
-  When I export attendance for "Workshop X"
-  Then a CSV file with only headers is generated and a warning "No attendance records found" is shown
-```
-
-### US-15 · Generate monthly club activity report
+### US-06 · Approve or reject a pending club
 **As an** administrator
-
-**I want** to generate a monthly activity report across all approved clubs
-
-**so that** the Student Affairs Office can evaluate club engagement and budget requests.
-
-Priority: TBD · Source: FR-16 · Size: TBD
+**I want** to approve or reject pending club registrations and persist the updated status
+**so that** only verified student clubs can publish campus events.
+Priority: Must · Source: FR-02a, FR-02b · Size: 2
 
 ```gherkin
-Scenario: Generate monthly report with event and attendance totals
-  Given "Robotics Club" hosted 2 events in October with 45 total CheckedIn students
-  And "Music Club" hosted 1 event in October with 30 total CheckedIn students
-  When I generate the activity report for October
-  Then the report lists each club, number of events held, total registrations, and total checked-in attendees
+Scenario: Administrator approves a pending club
+  Given club "CyberSec ITC" has ClubStatus Pending
+  When the administrator approves "CyberSec ITC"
+  Then the ClubStatus becomes Approved and is persisted in clubs.csv
 
-Scenario: Generate report for a month with no events
-  Given no events were held in August
-  When I generate the activity report for August
-  Then the report displays "0 events held" across all clubs
+Scenario: Administrator rejects a pending club
+  Given club "Fake Club" has ClubStatus Pending
+  When the administrator rejects "Fake Club"
+  Then the ClubStatus becomes Rejected and is persisted in clubs.csv
 ```
 
-### US-16 · Audit club status and compliance
+### US-07 · Check in registered students at the door
+**As an** organiser
+**I want** to check in registered students at the entrance and view live registered, checked-in, and remaining seat counts
+**so that** door entry is fast, duplicate scans are caught, and attendance is accurate.
+Priority: Must · Source: FR-09a, FR-09b, FR-10 · Size: 5
+
+```gherkin
+Scenario: Valid registered student checks in and updates live counts
+  Given event "E001" has capacity 40, 20 Registered students, and 5 CheckedIn students
+  And student "e20250046" has status Registered for "E001"
+  When the organiser checks in "e20250046" for "E001"
+  Then the Registration status becomes CheckedIn
+  And live counts display 20 registered, 6 checked-in, and 20 remaining seats
+
+Scenario: Duplicate check-in is rejected
+  Given student "e20250046" already has status CheckedIn for "E001"
+  When the organiser scans "e20250046" a second time for "E001"
+  Then the check-in is rejected with "Already checked in"
+  And the checked-in count does not change
+```
+
+### US-08 · Persist data safely in CSV files
 **As an** administrator
-
-**I want** to view all clubs grouped by their approval status (Pending, Approved, Rejected)
-
-**so that** I can follow up on overdue reviews or inactive clubs.
-
-Priority: TBD · Source: FR-02, FR-16 · Size: TBD
+**I want** clubs, events, students, memberships, and registrations saved in CSV files with formula-injection protection
+**so that** records survive restarts and exported spreadsheets cannot execute malicious formulas.
+Priority: Must · Source: FR-13a, FR-13b · Size: 3
 
 ```gherkin
-Scenario: Filter clubs by status
-  Given there are 2 Pending clubs, 10 Approved clubs, and 1 Rejected club
-  When I view the club directory filtered by Pending
-  Then only the 2 Pending clubs are displayed
+Scenario: Saved entities reload cleanly from CSV files
+  Given club "Robotics Club" and event "E001" are saved to CSV files
+  When the CLI restarts and loads data/clubs.csv and data/events.csv
+  Then "Robotics Club" and "E001" are restored with identical fields
 
-Scenario: Suspend an approved club
-  Given "Robotics Club" has status Approved
-  When I change its status to Rejected due to policy violation
-  Then "Robotics Club" can no longer publish new events
+Scenario: Formula-triggering characters are neutralised on CSV export
+  Given a club description starts with "=CMD|' /C calc'!A0"
+  When records are exported to CSV
+  Then the exported cell is prefixed with "'" so spreadsheets treat it as plain text
 ```
 
-### INVEST Check
+### US-09 · Generate monthly club activity report
+**As an** administrator
+**I want** to generate a monthly report showing total events, registrations, and checked-in students per club
+**so that** Student Affairs can review campus engagement without exposing individual student data.
+Priority: Must · Source: FR-12, NFR-12 · Size: 5
 
-| Criterion | US-01 · Register a club | US-07 · Register for an event | US-12 · Check in registered students at the door |
-| ----------|-------------------------|-------------------------------|--------------------------------------------------|
-| Independent | Can be implemented and tested first without depending on events or registrations. | Depends on an existing event (US-03), but can be tested independently with seed event data. | Depends on existing registrations (US-07), but can be tested using pre-populated registration records. |
-| Negotiable | The exact optional fields (e.g., club logo or social links) are flexible as long as name, description, and leader ID are captured. | The UI/CLI prompt layout is negotiable, while business rules (capacity, past date, no duplicates) are fixed. | Input method (manual Student ID entry vs. barcode scanner input) is negotiable for the CLI version. |
-| Valuable | Establishes the root entity (Club) required for clubs to onboard onto ITC Club Hub. | Delivers the primary student value: replacing paper sign-ups with instant digital seat reservation. | Eliminates long entrance queues and replaces manual paper checklists with instant verification. |
-| Estimable | Clear inputs, uniqueness check, and Pending state transition make it straightforward to estimate. | Domain model (Registration, RegistrationService
+```gherkin
+Scenario: Monthly report shows aggregated totals per club
+  Given "Robotics Club" held 2 events in "2026-11" with 60 registrations and 52 CheckedIn records
+  When the administrator generates the monthly report for "2026-11"
+  Then the report shows "Robotics Club: 2 events, 60 registrations, 52 checked-in"
+  And no individual student names or phone numbers appear
+
+Scenario: Club with no events in the selected month shows zero totals
+  Given "Music Club" held 0 events in "2026-11"
+  When the administrator generates the monthly report for "2026-11"
+  Then the report shows "Music Club: 0 events, 0 registrations, 0 checked-in"
+```
+
+### US-10 · Join waiting list for a full event
+**As a** student
+**I want** to join a waiting list when an event has reached maximum capacity
+**so that** I can take a seat if a registered student cancels.
+Priority: Should · Source: FR-06, NFR-05 · Size: 8
+
+```gherkin
+Scenario: Student joins waiting list on a full event
+  Given event "E002" has capacity 30 and 30 Registered students
+  When student "e20250099" requests to join the waiting list for "E002"
+  Then a Registration is created with status Waitlisted
+
+Scenario: Duplicate waiting-list entry is rejected
+  Given student "e20250099" already has status Waitlisted for "E002"
+  When student "e20250099" requests to join the waiting list again
+  Then the request is rejected with "Already on waiting list"
+```
+
+### US-11 · Receive 24-hour opt-in event reminder
+**As a** student
+**I want** to receive an email reminder 24 hours before an event (and SMS only if I opted in)
+**so that** I do not miss upcoming sessions while keeping my phone number optional.
+Priority: Should · Source: FR-11a, FR-11b, NFR-10 · Size: 3
+
+```gherkin
+Scenario: Registered student without SMS opt-in receives email only
+  Given student "e20250046" is Registered for "E001" starting in 24 hours and has not opted into SMS
+  When the 24-hour reminder job runs
+  Then an email reminder is sent to "e20250046"
+  And 0 SMS messages are sent
+
+Scenario: Registered student with SMS opt-in receives email and SMS
+  Given student "e20250047" is Registered for "E001" starting in 24 hours and opted into SMS with phone "012 345 6
