@@ -6,6 +6,7 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
 | 0.1 | 2026-12-14 | Leng Choulita | First draft from requirements.md |
 | 0.2 | 2026-12-14 | Leng Choulita | Section 1.1 - 3.2 |
 | 0.3 | 2026-12-14 | Sron Lyfang   | Section 3.5 |
+| 0.4 | 2026-12-14 | Sarim Sereyboth   | Section 3.7 |
 
 ## 1 Introduction
 ### 1.1 Purpose
