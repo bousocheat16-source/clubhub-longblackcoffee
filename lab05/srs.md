@@ -7,6 +7,7 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
 | 0.2 | 2026-12-14 | Leng Choulita | Section 1.1 - 3.2 |
 | 0.3 | 2026-12-14 | Sron Lyfang   | Section 3.5 |
 | 0.4 | 2026-12-14 | Sarim Sereyboth   | Section 3.7 |
+| 0.5 | 2026-12-14 | Be Sovanntheavathana   | Section 3.4 |
 
 ## 1 Introduction
 ### 1.1 Purpose
@@ -130,6 +131,8 @@ Limitations: command-line interface only; CSV files instead of a database; weak 
 - NFR-03 A first-time student user shall complete event discovery and registration in `<= 5` taps and `<= 60 s` without assistance (`>= 9 out of 10` test users succeeding on the first attempt), the planned UI   shall meet WCAG 2.2 Level AA (`>= 4.5:1` text contrast, `>= 3:1` UI contrast, `>= 24x24` CSS px targets), and CLI status output shall honour `NO_COLOR` / `--no-color` without relying on colour alone.
   Category: Interaction capability · Source: Lab-02 QAS-03, UR-11 · Verification: test & inspection
 ### 3.4 Performance
+- NFR-02a During a peak of 200 arrivals in 10 minutes (20 check-ins per minute) over a 1 Mbps connection, the system shall confirm at least 95 % of check-ins within 1.0 second.
+  Priority: Must · Source: UR-10, Lab-02 QAS-02 · Verification: test
 ### 3.5 Reliability
 - NFR-01a After a crash, the system shall be back in service within 5 minutes.
   Priority: Must · Source: UR-11, Lab-02 QAS-01 · Verification: demonstration
