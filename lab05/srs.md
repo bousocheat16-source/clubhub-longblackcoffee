@@ -11,6 +11,7 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
 | 0.6 | 2026-12-14 | Leng Choulita | Section 3.6, 4 - 5.2 |
 | 1.0 | 2026-12-14 | Team longblackcoffee | Baseline SRS v1.0 |
 | 1.1 | 2026-12-15 | Be Sovanntheavathana | Applied CR-001 and CR-002 from prototype validation: FR-04 includes 24-hour cancellation deadline and FULL status label |
+| 1.2 | 2026-12-15 | Leng Choulita | 	Baseline after peer review: fixed REV-01 to REV-07 and REV-09, kept REV-08 with reason (see lab05/srs-review.md) |
 
 ## 1 Introduction
 ### 1.1 Purpose
@@ -33,7 +34,7 @@ Out of scope for release 1:
 - In-app chat between members
 - Waiting list for full events (Should, deferred to Sprint 2 if capacity allows)
 - Sharing student phone numbers with sponsors or any third party
-- Graphical web or mobile user interface (the course models it, but release 1 builds the CLI core)
+- Graphical web or mobile user interface (the course models it, but release 1 builds the CLI core), including WCAG 2.2 AA conformance of that interface (NFR-03c)
 - Storing passwords (identity comes from the ITC student directory)
 
 ### 1.3 Product overview   (users, main functions, limitations)
@@ -79,14 +80,26 @@ Limitations: command-line interface only; CSV files instead of a database; weak 
 | Command | Purpose | Status |
 |---------|---------|--------|
 | `clubhub list-events [events.csv]` | List events sorted by start time; default file `data/events.csv` | Implemented |
-| `clubhub purge` | Delete or aggregate personal data per retention rules | Planned |
-| register, cancel, check-in, report commands | Names to be decided in Sprint 1 and 2 | Planned |
+| `clubhub register-club <name> <category> <leader-id>` | Register a club with status `Pending` (FR-01, FR-16) | Planned (provisional) |
+| `clubhub review-club <club-id> approve\|reject` | Administrator sets `Approved` or `Rejected` (FR-02a) | Planned (provisional) |
+| `clubhub publish-event <club-id> <title> <start> <location> <capacity>` | Publish an event (FR-03, FR-17) | Planned (provisional) |
+| `clubhub register <student-id> <event-id>` | Register a student for an event (FR-05 to FR-07, FR-14) | Planned (provisional) |
+| `clubhub cancel <student-id> <event-id>` | Cancel a registration (FR-08a, FR-08b) | Planned (provisional) |
+| `clubhub check-in <student-id> <event-id>` | Check a student in at the door (FR-09a to FR-09b, FR-18) | Planned (provisional) |
+| `clubhub report <YYYY-MM>` | Monthly activity report (FR-12) | Planned (provisional) |
+| `clubhub purge` | Delete or aggregate personal data per retention rules (FR-15) | Planned |
+
+Command names and arguments are provisional and are fixed at the start of Sprint 1.
 
 **Files.**
 - `data/events.csv`: header `id,title,start,location,capacity`; `start` is `YYYY-MM-DD HH:MM`.
-- `students.csv`, `memberships.csv`, `registrations.csv`: as named in `lab03/retention-rules.md`; columns to be fixed when the data model is implemented.
+- Provisional headers, fixed at the start of Sprint 1:
+  - `clubs.csv`: `id,name,category,description,leaderStudentId,status`
+  - `students.csv`: `studentId,name,email,phone,facultyAndYear`
+  - `memberships.csv`: `studentId,clubId`
+  - `registrations.csv`: `id,studentId,eventId,status,registeredAt,checkedInAt`
 
-**External systems.** E-mail service (sends confirmations and reminders); ITC student directory (confirms that a student ID exists and returns name and e-mail).
+**External systems.** E-mail service (sends confirmations and reminders); SMS gateway (sends reminders to students who opted in with a phone number, FR-11b); ITC student directory (confirms that a student ID exists and returns name and e-mail).
 
 ### 3.2 Functions
 - FR-01 The system shall register a club with a unique name, category, description and leader student ID, and set its status to `Pending`.
@@ -97,7 +110,7 @@ Limitations: command-line interface only; CSV files instead of a database; weak 
   Priority: Must · Source: N-01, N-05, UR-02 · Verification: test
 - FR-03 The system shall accept an event (title, start date and time, location, capacity greater than 0, description) only from a club with status `Approved`.
   Priority: Must · Source: N-01, N-10, N-13, UR-03 · Verification: test
-- FR-04 The system shall list all published events of approved clubs in chronological order, each with title, date and time, location, remaining seats (showing `FULL · join waiting list` when 0 seats remain), 24-hour cancellation deadline (`start - 24 h`), and description.
+- FR-04 The system shall list all published events of approved clubs in chronological order, each with title, date and time, location, remaining seats (showing `FULL` when 0 seats remain), 24-hour cancellation deadline (`start - 24 h`), and description.
   Priority: Must · Source: N-02, N-14, UR-04, CR-001, CR-002 · Verification: test
 - FR-05 The system shall reject a registration for an event whose start time is not later than the current time.
   Priority: Must · Source: N-03, N-11, UR-05 · Verification: test
@@ -129,10 +142,20 @@ Limitations: command-line interface only; CSV files instead of a database; weak 
   Priority: Must · Source: Brief (e-mail service), UR-05 · Verification: test
 - FR-15 The system shall provide a `purge` command that deletes or aggregates personal data according to the retention rules in lab03/retention-rules.md.
   Priority: Must · Source: Lab-03 retention rules, UR-11 · Verification: test
+- FR-16 The system shall reject a club registration whose name is already used, with the message "Club name already used".
+  Priority: Must · Source: N-01, UR-01 (REV-06) · Verification: test
+- FR-17 The system shall reject an event whose start time is not later than the current time, with the message "Event start must be in the future".
+  Priority: Must · Source: N-01, N-10, UR-03 (REV-06) · Verification: test
+- FR-18 The system shall reject a check-in for a student whose registration for the event is not `Registered` (no registration, or `Cancelled`), with the message "Not registered".
+  Priority: Must · Source: N-06, UR-07 (REV-05) · Verification: test
   
 ### 3.3 Usability (interaction capability)
-- NFR-03 A first-time student user shall complete event discovery and registration in `<= 5` taps and `<= 60 s` without assistance (`>= 9 out of 10` test users succeeding on the first attempt), the planned UI   shall meet WCAG 2.2 Level AA (`>= 4.5:1` text contrast, `>= 3:1` UI contrast, `>= 24x24` CSS px targets), and CLI status output shall honour `NO_COLOR` / `--no-color` without relying on colour alone.
-  Category: Interaction capability · Source: Lab-02 QAS-03, UR-11 · Verification: test & inspection
+- NFR-03a A first-time student shall complete finding an event and registering for it in at most 5 CLI commands and 60 seconds without assistance; at least 9 of 10 test users shall succeed on the first attempt.
+  Category: Interaction capability · Priority: Must · Source: Lab-02 QAS-03, UR-11 · Verification: demonstration
+- NFR-03b The CLI status output shall honour `NO_COLOR` and `--no-color` and shall not rely on colour alone.
+  Category: Interaction capability · Priority: Must · Source: Lab-02 QAS-03, UR-11 · Verification: test
+- NFR-03c The planned graphical interface shall meet WCAG 2.2 Level AA (at least 4.5:1 text contrast, at least 3:1 interface contrast, touch targets of at least 24x24 CSS px).
+  Category: Interaction capability · Priority: Won't (release 1) · Source: Lab-02 QAS-03, UR-11 · Verification: inspection
 ### 3.4 Performance
 - NFR-02a During a peak of 200 arrivals in 10 minutes (20 check-ins per minute) over a 1 Mbps connection, the system shall confirm at least 95 % of check-ins within 1.0 second.
   Priority: Must · Source: UR-10, Lab-02 QAS-02 · Verification: test
@@ -146,8 +169,8 @@ Limitations: command-line interface only; CSV files instead of a database; weak 
 - NFR-02b When the connection drops, the system shall keep recording check-ins locally and upload them, oldest first, once the connection returns, with 0 check-ins lost.
   Priority: Must · Source: UR-10, Lab-02 QAS-02 · Verification: test
 ### 3.6 Security and privacy   (from the lab03 data inventory)
-- NFR-04 The system shall block a client that sends more than 100 requests per minute and shall alert an administrator within 5 minutes of the block. *(number to confirm against Lab-02 QAS-04)*
-  Priority: Must · Source: UR-11, Lab-02 QAS-04 · Verification: test
+- NFR-04 When one authenticated student session sends more than 100 requests in 60 seconds to the data-access layer, the system shall block the session, revoke its access token within 1.5 seconds of detection, return 0 PII records to the blocked requests, log the attempt, and alert an administrator within 5 minutes.
+  Priority: Must · Source: UR-11, Lab-02 QAS-04 · Verification: test (applies to every network-exposed deployment; in release 1 it is tested against the service layer)
 - NFR-07 The system shall show the full studentId only to the administrator and to the owning student, show it masked (for example e2******7) in organiser lists and logs, delete it when the account is deleted, and remove it from backups within 30 days.
   Priority: Must · Source: UR-11, Lab-03 studentId · Verification: test
 - NFR-08 The system shall show a student's name only to organisers (for check-in), administrators and the owning student, and delete it when the account is deleted.
@@ -176,11 +199,11 @@ Limitations: command-line interface only; CSV files instead of a database; weak 
 ## 4 Verification             (method per requirement id)
 | Id | Method | How |
 |----|--------|-----|
-| FR-01, FR-02a/b, FR-03 | test | Unit tests for ClubStatus changes and publish refusal for a Pending club |
-| FR-04 | test | Load data/events.csv; check order and fields |
+| FR-01, FR-02a/b, FR-03, FR-16, FR-17 | test | Unit tests for ClubStatus changes, publish refusal for a Pending club, duplicate club name, past-dated event |
+| FR-04 | test | Load data/events.csv; check order, fields, the FULL label at 0 seats and the start - 24 h deadline |
 | FR-05, FR-06, FR-07 | test | One test each: past event, full event, duplicate registration |
 | FR-08a, FR-08b | test | Tests at 24 h, 24 h minus 1 s and 24 h plus 1 s; seat count after cancel |
-| FR-09a, FR-09b, FR-10 | test | Check-in of registered, unregistered and already checked-in student; counts |
+| FR-09a, FR-09b, FR-10, FR-18 | test | Check-in of registered, unregistered, cancelled and already checked-in student; counts |
 | FR-11a, FR-11b, FR-14 | test | Fake e-mail/SMS sender records what was sent and to whom |
 | FR-12 | test | Fixed data for one month; compare report totals |
 | FR-13a | inspection | Open the CSV files after a run |
@@ -188,7 +211,8 @@ Limitations: command-line interface only; CSV files instead of a database; weak 
 | FR-15 | test | Run purge on test data; use the "how to verify" column of lab03/retention-rules.md |
 | NFR-02a, NFR-03a, NFR-01a | demonstration/test | Load script for 200 check-ins; usability test with 10 students; crash and restart |
 | NFR-01b | analysis | Uptime log over the month |
-| NFR-01c, NFR-02b, NFR-03b, NFR-04, NFR-07 to NFR-13 | test | As written in each requirement |
+| NFR-01c, NFR-02b, NFR-03b, NFR-04, NFR-07 to NFR-13 | test | As written in each requirement. Each privacy NFR has two tests: one for visibility (who can read the field) and one for retention and deletion |
+| NFR-03c | inspection | Checked when a graphical interface exists |
 | NFR-05, NFR-06, DC-01 to DC-04 | inspection/demonstration | Code review; clean build on three systems |
 
 ## 5 Appendices
@@ -197,6 +221,8 @@ Limitations: command-line interface only; CSV files instead of a database; weak 
 - The e-mail service is reachable when confirmations and reminders are sent.
 - The device clock of the organiser's phone is correct enough to order offline check-ins.
 - Priorities in this SRS are provisional until the MoSCoW decision with the client in task 5.
+- The threshold of 100 requests per 60 seconds in NFR-04 is a design value chosen by the team, because QAS-04 gives no number; it is configurable.
+- An SMS gateway is available for students who opted in; if none is available in release 1, FR-11b is tested with a fake sender.
 - Dependencies: rapidcsv and GoogleTest (see THIRD_PARTY_NOTICES.md).
 
 ### 5.2 Glossary
