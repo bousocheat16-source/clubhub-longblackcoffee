@@ -140,7 +140,6 @@ Limitations: command-line interface only; CSV files instead of a database; weak 
 - NFR-02b When the connection drops, the system shall keep recording check-ins locally and upload them, oldest first, once the connection returns, with 0 check-ins lost.
   Priority: Must · Source: UR-10, Lab-02 QAS-02 · Verification: test
 ### 3.6 Security and privacy   (from the lab03 data inventory)
-### 3.6 Security and privacy
 - NFR-04 The system shall block a client that sends more than 100 requests per minute and shall alert an administrator within 5 minutes of the block. *(number to confirm against Lab-02 QAS-04)*
   Priority: Must · Source: UR-11, Lab-02 QAS-04 · Verification: test
 - NFR-07 The system shall show the full studentId only to the administrator and to the owning student, show it masked (for example e2******7) in organiser lists and logs, delete it when the account is deleted, and remove it from backups within 30 days.
