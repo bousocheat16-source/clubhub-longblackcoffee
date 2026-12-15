@@ -222,4 +222,93 @@ Scenario: Registered student without SMS opt-in receives email only
   And 0 SMS messages are sent
 
 Scenario: Registered student with SMS opt-in receives email and SMS
-  Given student "e20250047" is Registered for "E001" starting in 24 hours and opted into SMS with phone "012 345 6
+  Given student "e20250047" is Registered for "E001" starting in 24 hours and opted into SMS with phone "012 345 678"
+  When the 24-hour reminder job runs
+  Then both an email reminder and an SMS reminder are sent to "e20250047"
+```
+
+### US-12 · Queue door check-ins offline when Wi-Fi drops
+**As an** organiser
+**I want** to queue check-ins locally when hall Wi-Fi drops and upload them oldest-first when reconnected
+**so that** the entrance queue keeps moving with zero lost attendance records.
+Priority: Should · Source: FR-09a, FR-09b, NFR-02b · Size: 5
+
+```gherkin
+Scenario: Offline check-ins are queued and synced oldest-first
+  Given the organiser device is offline during door check-in for "E001"
+  When the organiser scans "e20250046" at 18:01 and "e20250047" at 18:02
+  Then both scans are stored locally in Pending state
+  And when Wi-Fi returns, "e20250046" is uploaded before "e20250047" with 0 check-ins lost
+
+Scenario: Duplicate offline scan on the same device is ignored
+  Given "e20250046" is already queued offline for "E001"
+  When the organiser scans "e20250046" again while offline
+  Then the duplicate enqueue returns false and displays "Already queued"
+```
+
+### US-13 · Filter upcoming events by club or category
+**As a** student
+**I want** to filter upcoming events by club name or category
+**so that** I can quickly find workshops matching my interests.
+Priority: Should · Source: FR-04 · Size: 2
+
+```gherkin
+Scenario: Filtering by club returns only that club's upcoming events
+  Given "Robotics Club" and "AI Society" both have upcoming approved events
+  When a student filters upcoming events by "Robotics Club"
+  Then only events belonging to "Robotics Club" are displayed
+
+Scenario: Filter with no matching events displays clear empty message
+  Given no approved club has upcoming events in category "Sports"
+  When a student filters upcoming events by category "Sports"
+  Then the system displays "0 event(s)"
+```
+
+### US-14 · View aggregated attendance stats by faculty and year
+**As a** club leader
+**I want** to view aggregated attendance totals grouped by faculty and year for students who opted in
+**so that** I can tailor future workshops without seeing individual student profiles.
+Priority: Could · Source: FR-12, NFR-13 · Size: 3
+
+```gherkin
+Scenario: Aggregated department counts are displayed without personal identifiers
+  Given 12 opted-in students from "GIC Year 2" checked in to "E001"
+  When the club leader views faculty and year statistics for "E001"
+  Then the output shows "GIC Year 2: 12" with 0 student names or IDs listed
+
+Scenario: Students who declined facultyAndYear are excluded from breakdown
+  Given student "e20250046" left facultyAndYear blank
+  When the club leader views faculty and year statistics
+  Then "e20250046" is counted only in total headcount and not under any faculty row
+```
+
+### US-15 · Export personal data and purge expired records
+**As a** student
+**I want** to view my stored profile, clear optional fields (`phone`, `facultyAndYear`), and have expired data purged automatically
+**so that** my personal data follows Lab-03 privacy and retention rules.
+Priority: Could · Source: FR-13a, FR-15, NFR-07–NFR-13 · Size: 3
+
+```gherkin
+Scenario: Withdrawing SMS consent deletes the stored phone number immediately
+  Given student "e20250046" opted into SMS with phone "012 345 678"
+  When student "e20250046" withdraws SMS consent
+  Then the phone column for "e20250046" is cleared immediately
+
+Scenario: Running clubhub purge enforces retention rules
+  Given a test record has 6 months of inactivity and past-semester check-in rows
+  When the administrator runs "clubhub purge"
+  Then the inactive phone number is deleted and semester check-ins are replaced by per-event totals
+```
+
+---
+
+## INVEST Check
+
+| Criterion | US-02 · Register for an event | US-03 · Cancel an event registration | US-07 · Check in registered students at the door |
+|---|---|---|---|
+| **Independent** | Needs an approved event (`US-04`), but can be built and tested with seed CSV event data. | Can be tested independently with a fixture `Registration` and injected system clock. | Can be tested independently with pre-populated `Registered` CSV rows. |
+| **Negotiable** | CLI arguments and confirmation wording can change; capacity, duplicate, and past-event rules cannot. | Error message phrasing is open; the 24-hour boundary (`C2`) is fixed. | Typed ID vs. QR scan input is open; duplicate rejection and `CheckedIn` state are fixed. |
+| **Valuable** | Eliminates manual chat sign-ups, double bookings, and room overbooking (`N-03`). | Balances student flexibility with organiser headcount accuracy (`C2`). | Removes the door bottleneck (`200` arrivals in `10 min`) and provides live counts (`N-06`). |
+| **Estimable** | Team sized it at 5 SP covering 3 guard rules plus email confirmation. | Team sized it at 3 SP because `CancellationPolicy.hpp` is already prototyped. | Team sized it at 5 SP for CLI check-in, duplicate guard, and live counts. |
+| **Small** | Fits comfortably inside Sprint 1 alongside other core Must stories. | Fits in Sprint 1 (3 SP). | Fits in Sprint 2 (5 SP); offline queueing is split into `US-12`. |
+| **Testable** | Verified by 3 Gherkin scenarios (happy path, full, duplicate/past). | Verified on both sides of the boundary (`24 h` vs. `24 h - 1 s`). | Verified by valid check-in, live counts, and `"Already checked in"` duplicate scan. |
