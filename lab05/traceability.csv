@@ -19,6 +19,8 @@ FR-13a,N-01 N-05 N-10 N-13,US-08 US-15,TBD (Lab-06),CsvRepository_StoresEntities
 FR-13b,N-13,US-08 US-15,TBD (Lab-06),CsvExporter_NeutralisesFormulaPrefixes,planned,
 FR-14,Brief,US-02,TBD (Lab-06),RegistrationService_SendsConfirmationEmailOnRegister,planned,
 FR-15,Lab-03 retention rules,US-15,TBD (Lab-06),RetentionService_PurgesAndAggregatesExpiredData,planned,
+FR-16a,Q12,-,TBD (Lab-06),EventService_ReschedulesOrCancelsPublishedEvent,gap,Added from Q12 interview notes (SRS v1.2)
+FR-16b,Q12,-,TBD (Lab-06),NotificationService_NotifiesRegisteredStudentsOnEventChange,gap,Added from Q12 interview notes (SRS v1.2)
 NFR-01a,Lab-02 QAS-01,-,TBD (Lab-06),-,gap,
 NFR-01b,Lab-02 QAS-01,-,TBD (Lab-06),-,gap,
 NFR-01c,Lab-02 QAS-01,-,TBD (Lab-06),CsvRepository_RollsBackIncompleteWrite,gap,
