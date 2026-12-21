@@ -1,0 +1,19 @@
+id,stakeholder,need,source,type_guess,notes
+N-01,Club Leader,"Register a club and publish events only after administration approves the club",Brief,F,core rule from brief
+N-02,Student,"See the events of all approved clubs in one place with date time location capacity and description",Brief,F,
+N-03,Student,"Register for a future event without exceeding room capacity or registering twice",Brief,F,three core brief rules
+N-04,Student,"Cancel a registration up to 24 hours before the event starts",Brief,F,boundary rule from brief
+N-05,Administrator,"Approve or reject pending clubs and view a monthly activity report across all clubs",Q7,F,confirmed with Brief
+N-06,Organiser,"Check in registered students at the door and see live registered checked-in and remaining counts",Q4,F,also raised in Q3 and Q6
+N-07,Organiser,"Door check-in is scan beep next: about 1 second per student for 200 arrivals in 10 minutes",Q8,NF,number probed in Q8
+N-08,Organiser,"Check-in keeps working on organiser phones when the hall Wi-Fi drops and syncs later",Q9,NF,offline queue requirement
+N-09,Organiser,"Collect every student's phone number to call no-shows",Q11,F,conflicts with lab03 data inventory (C1)
+N-10,Club President,"Publish club events on the same day without waiting a week for per-event approval",Q1,F,conflicts with admin pre-approval (C3)
+N-11,Club President,"Stop overbooking and handle full events or last-minute cancellations cleanly",Q6,F,related to waiting list and C2
+N-12,Organiser,"Close cancellation ahead of time so we have a reliable headcount for badges and snacks",Q3,F,conflicts with president flexibility (C2)
+N-13,Club President,"Export clean attendance summaries and monthly club totals without spreadsheet formula issues",Q4,F,CSV export safety noted in Q12
+N-14,Student,"Receive a 24-hour event reminder and complete sign-up in under 60 seconds without training",Q10,NF,combines reminder (F) and usability (NF)
+N-15,Student,"Join a waiting list when an event is full so freed seats are not wasted",Q6,F,deferred to Sprint 2 (Should feature)
+N-16,Club Leader,"Collect small online workshop or membership fees",Q2,F,out of scope for Release 1 (rejected)
+N-17,Club Leader,"Book campus rooms directly inside the app",Q12,F,out of scope: handled by ITC admin office
+N-18,Student,"In-app group chat between club members",Q12,F,out of scope: clubs use Telegram
