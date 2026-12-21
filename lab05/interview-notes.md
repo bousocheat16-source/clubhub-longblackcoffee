@@ -1,62 +1,68 @@
 # Interview notes · ITC Club Hub
-Version 1.0 · 2026-12-14 · Team longblackcoffee
-Date: 2026-12-14 · Duration: 20 min
-Client role(s) played: Club President, Event Organiser (TA / Instructor)
-Interviewer: Bou Socheat (Product Owner) · Note-taker: Be Sovanntheavathana · Time-keeper: Be Sovanntheavathana
+Version 1.0 · 2026-12-16 · Team longblackcoffee
+Date: 2026-12-16 · Duration: 20 min
+Client role(s) played: Club President, Organiser
+Interviewer: Bou Socheat (Product Owner) · Note-taker: Leng Choulita / Be Sovanntheavathana · Time-keeper: Be Sovanntheavathana
 Participants: Bou Socheat, Be Sovanntheavathana, Leng Choulita, Sarim Sereyboth, Sron Lyfang
 
-## Q1 (Bou Socheat) — Last event walkthrough
-- Client: "We posted the workshop flyer on Telegram, collected sign-ups in a Google Form, and printed a sheet for the door. We also want to publish on the same day once our club is approved, not wait a week for every event."
-- Quantified detail: Typical club runs **3 to 4 events per month**; waiting for per-event approval currently takes **5 to 7 days**.
+## Context
 
-## Q2 (Bou Socheat) — What goes wrong today
-- Client: "Students register twice with different links, rooms overflow when people do not cancel, and we lose track of who actually showed up. Some clubs also asked about taking small fees, though most workshops are free."
+### Q1 (Bou Socheat) — Last event walkthrough
+- Client: "We did it on social media to announce the event, and when participants want to join, they have to comment on the event post and drop their name along with their phone number. When the event comes, they need to verify their registration using phone number and name. After the event ends, we request feedback from participants, ask if we can contact them later for new events, and check participant statistics sorted by career (student or employee)."
 
-## Q3 (Be Sovanntheavathana) — Tracking registrations, cancellations, and attendance
-- Client: "We copy rows between three spreadsheets. Last-minute cancellations are messy—we need a clear cutoff before we print badges and order snacks."
-- Quantified detail: Organisers prepare badges and snacks **24 to 48 hours** before start; "last-minute" means **less than 24 hours** before the event.
+### Q2 (Bou Socheat) — What usually goes wrong today
+- Client: "It takes very long to find verification of a user; we have to scroll long in the comments to see if they registered. From experience, we list down name and phone number in a list, then verify. It takes **1 minute** to find a guest."
+- Quantified adjective: *"very long"* = **1 minute per guest** to verify registration.
 
-## Q4 (Be Sovanntheavathana) — Post-event attendance summary
-- Client: "Right after the doors close, I want to know how many registered students really came and export a clean summary without re-typing names."
+### Q3 (Be Sovanntheavathana) — Tracking registrations, cancellations, and attendance
+- Client: "We use social media for registration, but for cancellation there is no tracking because we cannot."
 
-## Q5 (Leng Choulita) — Setting event capacity
-- Client: "We match the room limit—for example **40 seats** in J603—and we cannot exceed it. Students also should not be able to sign up twice or for an event that already started."
+## Needs
 
-## Q6 (Leng Choulita) — Overbooked or under-attended events
-- Client: "When an event fills up, students message us asking for a waiting list in case someone cancels. Other times **15 out of 40** registered students do not show up because there is no reminder or clear cancellation rule."
-- Quantified detail: "Many no-shows" = roughly **30% to 40%** of sign-ups when no reminder is sent.
+### Q4 (Be Sovanntheavathana) — Post-event attendance summary
+- Client: "The number of attendance is counted manually on paper and shared to members by Telegram."
 
-## Q7 (Sarim Sereyboth) — Monthly activity report for ITC administration
-- Client: "Student Affairs wants a monthly count per club: how many events we ran, how many students registered, and how many actually checked in."
+### Q5 (Leng Choulita) — Deciding event capacity
+- Client: "Decide by room availability—available chairs and seats. For competitions, count by ranks (place two or three) that can join, depending on how important and big the event is."
 
-## Q8 (Sarim Sereyboth) — Door check-in speed target (Quality: Speed)
-- Client: "At the door it has to be quick—scan or type the ID, beep, next student."
-- Probing ("You said *quick*: how many seconds is quick?"): "**About 1 second** per student. At peak we get **200 students in 10 minutes** at one entrance."
+### Q6 (Leng Choulita) — Overbooked or under-attended events
+- Client: "We find we need to request a bigger room if available. If no room is available, we take seats from the next-door room. If also not available, some guests need to stand. But we try to prevent that, so we promise the guest to join the next event and let them go back."
 
-## Q9 (Sron Lyfang) — Organiser devices and hall Wi-Fi drops (Quality: Offline)
-- Client: "Organisers use their own Android or iPhone at the door. Hall Wi-Fi drops all the time—check-in must keep working offline and upload once the signal comes back."
+### Q7 (Sarim Sereyboth) — Monthly activity report for ITC administration
+- Client: "Note down on paper or Telegram group and combine them into one group and send to the event organiser. It takes **2 or 3 days** to make the report."
+- Quantified detail: Manual report preparation takes **2 to 3 days**.
 
-## Q10 (Sron Lyfang) — Event reminders and ease of use (Quality: Usability)
-- Client: "Students miss events because announcements get buried in chat. Send a reminder **24 hours before** the event, and keep sign-up simple enough that a new student finishes in **under 60 seconds** without asking for help."
+### Q8 (Sarim Sereyboth) — Door check-in speed target (Quality: Speed)
+- Client: "They need to find their name on the list. It takes **1 minute** if the list is long. If many come at the same time—around **20 people**—they need to queue like **10 minutes**. We need to reduce the queue, if possible **less than 20 seconds**."
+- Quantified adjectives: *"many"* = **~20 people arriving together**; *"long queue"* = **10 minutes**; target check-in speed = **< 20 seconds per student** (Lab-02 `QAS-02` tightens this further to `<= 1.0 s` for 95 % of scans).
 
-## Q11 (Bou Socheat) — Student personal data needed (Personal Data)
-- Client: "We need student ID, name, and email. As an organiser, I also want every student's phone number to call no-shows."
-- Conflict noted: Mandatory phone number conflicts with `lab03/data-inventory.md` (phone is optional opt-in only) — logged as `C1` in `lab05/conflicts.md`.
+### Q9 (Sron Lyfang) — Organiser devices and hall Wi-Fi drops (Quality: Offline)
+- Client: "We have mobile phones and tablets to read comments on social media to see who registered, and we have a backup plan of a participant list so when there is no Wi-Fi we use that one."
 
-## Q12 (Whole team) — Wrap-up: what we should have asked
-- Client: "Ask whether we need in-app chat or room booking—we do not for release 1; Telegram and the admin office already handle those. Just make sure CSV exports do not break in Excel."
+### Q10 (Sron Lyfang) — Event reminders and usability without training (Quality: Usability)
+- Client: "Contact students using registration info to inform one by one, and also create a Telegram group for the event. On mobile phone so it is simple: registration and log in only one time and able to use it without logging in again. Simple for club members to see the list of participants, text size should be big enough to read clearly, and not too much info so they can read quickly."
+
+### Q11 (Bou Socheat) — Student personal data needed (Personal Data)
+- Client: "Student ID and phone number. Need school email—one of the two."
+- Conflict noted (`C1`): Making phone number mandatory conflicts with `lab03/data-inventory.md` (phone is optional opt-in only). Because the client accepted *"one of the two"* (school email or phone), using mandatory **student ID + school email** with **optional opt-in phone** satisfies both sides.
+
+## Wrap-up
+
+### Q12 (Whole team) — What we should have asked
+- Client: "How we delay an event—we need to delay because something happened in the middle, and how we can notify participants. Maybe cancel or delay, and how long before should we notify. Organisers or leaders want to change the date of an event or cancel; they should be able to."
+- New requirement surfaced: Club leaders/organisers need to **reschedule (delay) or cancel** a published event and notify all registered participants (`FR-16a`, `FR-16b`).
 
 ## Top 3 needs confirmed at wrap-up
-1. One place for students to browse approved club events, register within capacity, and cancel up to 24 hours ahead.
-2. Fast (~1 second) door check-in that keeps working when hall Wi-Fi drops and gives live headcounts.
-3. Monthly aggregated attendance report for ITC administration while respecting student data privacy.
+1. Replace manual social-media comment sign-ups with one system that enforces room capacity, tracks cancellations, and generates attendance reports without taking 2–3 days.
+2. Cut door verification from 1 minute per guest to well under 20 seconds (`<= 1.0 s` target) on phones/tablets with an offline backup list when Wi-Fi drops.
+3. Let club leaders reschedule or cancel an event mid-way and notify registered students automatically, using a simple one-time login and readable mobile layout.
 
 ## Open questions
-*(Sent to the client via team channel / GitHub issue labelled `question` on 2026-12-14.)*
+*(Sent to the client via team channel / GitHub issue labelled `question` on 2026-12-16.)*
 
-1. **Question:** Should the cancellation deadline be 24 hours before start (Brief) or 48 hours before start (Organiser preference)?
-   - **Client answer (2026-12-14):** Keep **24 hours** before start (`start - now >= 24h`) as the compromise between flexibility and headcount planning (`C2`).
-2. **Question:** Can phone numbers stay strictly optional (opt-in for 24-hour SMS reminders) if email handles confirmations and reminders?
-   - **Client answer (2026-12-14):** Yes—keep phone optional and hidden from organiser screens; email covers standard reminders (`C1`).
-3. **Question:** Does ITC administration need to pre-approve every single event, or only approve the club once?
-   - **Client answer (2026-12-14):** Approve the **club** once (`Pending` -> `Approved`); approved clubs can publish events on the same day with monthly reporting oversight (`C3`).
+1. **Question (from Q12):** When a club leader delays or cancels an event, how many hours in advance should participants be notified?
+   - **Status / Answer:** Pending client confirmation (proposed default: immediate notification upon status/date change, and at least 2 hours before start when planned).
+2. **Question (from Q11 / C1):** Since school email is available for every ITC student, can phone numbers remain strictly optional (opt-in for SMS reminders)?
+   - **Client answer (2026-12-14, C1):** Yes—school email handles confirmations/reminders; phone stays optional and hidden from organiser screens.
+3. **Question (from Q3 / C2):** Should student cancellations close 24 hours before start?
+   - **Client answer (2026-12-14, C2):** Yes—keep 24 hours (`start - now >= 24 h`) as the cancellation cutoff.
