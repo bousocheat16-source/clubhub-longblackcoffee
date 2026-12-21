@@ -3,7 +3,7 @@ FR-01,N-01,US-05,TBD (Lab-06),ClubService_SubmitsPendingClubRegistration,planned
 FR-02a,N-01 N-05,US-06,TBD (Lab-06),ClubService_ApprovesOrRejectsPendingClub,planned,
 FR-02b,N-01 N-05,US-06,TBD (Lab-06),ClubService_PersistsUpdatedClubStatus,planned,
 FR-03,N-01 N-10 N-13,US-04,TBD (Lab-06),EventService_PublishesOnlyForApprovedClub,planned,
-"FR-04,N-02 N-14,US-01 US-13,TBD (Lab-06),EventService_ListsApprovedEventsChronologically,planned,""Updated in SRS v1.1 (CR-001, CR-002)"""
+FR-04,N-02 N-14,US-01 US-13,TBD (Lab-06),EventService_ListsApprovedEventsChronologically,planned,"Updated in SRS v1.1 (CR-001, CR-002)"
 FR-05,N-03 N-11,US-02,TBD (Lab-06),RegistrationService_RejectsPastEvent,planned,
 FR-06,N-03 N-11,US-02 US-10,TBD (Lab-06),RegistrationService_RejectsWhenEventFull,planned,Updated in SRS v1.1 (CR-002)
 FR-07,N-03 N-11,US-02,TBD (Lab-06),RegistrationService_RejectsDuplicateRegistration,planned,
