@@ -1,0 +1,39 @@
+@startuml
+title ITC Club Hub
+left to right direction
+rectangle "ITC Club Hub" as E1 {
+  usecase "Browse Event" as E7
+  usecase "Filter Event" as E8
+  usecase "Cancel Registeration" as E9
+  usecase "Register For Event" as E10
+  usecase "Identify Student" as E11
+  usecase "Event Reminder" as E12
+  usecase "Join waitlist" as E13
+  usecase "Check-in student" as E14
+  usecase "Register Club" as E15
+  usecase "Publish Event" as E16
+  usecase "Approve Or Reject Club" as E17
+  usecase "Monthly Report Maker" as E18
+  usecase "Retain & Reclaim Data" as E19
+}
+actor "Student" as E2
+actor "Organiser" as E3
+actor "Club Leader" as E4
+actor "Admin" as E5
+actor "Email Service" as E6
+E2 -- E9
+E4 -- E16
+E3 -- E14
+E10 -- E6
+E2 -- E7
+E4 -- E15
+E10 ..> E11 : <<include>>
+E2 -- E10
+E2 -- E19
+E5 -- E18
+E5 -- E17
+E13 ..> E10 : <<extend>>
+E2 -- E8
+E14 ..> E11 : <<include>>
+E12 -- E6
+@enduml
