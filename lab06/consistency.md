@@ -14,4 +14,4 @@
 | **`Registration`** | Associations stored as IDs (no owning pointers) | `include/clubhub/registration.hpp` — `int eventId_;`, `std::string studentId_;` | Matches |
 | **`Registration`** | Time represented as `sys_seconds` | `include/clubhub/registration.hpp` — `std::chrono::sys_seconds` used for `registeredAt_`, constructor, `cancel(...)`, and getter | Matches |
 | **`Registration`** | `+` operations (`cancel`, `checkIn`) | `include/clubhub/registration.hpp` — `void cancel(...)`, `void checkIn()`, and `RegistrationError : public std::runtime_error` | Matches |
-| **`Student`** | `-` attributes, `0..1` optional `phone` | `include/clubhub/student.hpp` — `studentId_`, `name_`, `email_`, `std::optional<std::string> phone_;` with `const` getters | Pending verification |
+| **`Student`** | `-` attributes, `0..1` optional `phone` | `include/clubhub/student.hpp` — `id_`, `name_`, `email_`, `std::optional<std::string> phone_;` with `const` getters | Matches |
