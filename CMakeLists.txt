@@ -10,6 +10,7 @@ add_library(clubhub_core
     src/event_csv.cpp
     src/ConsoleOutput.cpp
     src/Student.cpp
+    src/registration.cpp
 )
 target_include_directories(clubhub_core PUBLIC include)
 target_compile_definitions(clubhub_core PRIVATE CLUBHUB_VERSION="${PROJECT_VERSION}")
