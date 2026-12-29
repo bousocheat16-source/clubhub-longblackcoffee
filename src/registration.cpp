@@ -1,5 +1,7 @@
 #include "clubhub/registration.hpp"
+#include "clubhub/registration_rules.hpp"
 
+#include <chrono>
 #include <utility>
 
 namespace clubhub {
@@ -13,20 +15,15 @@ Registration::Registration(int id, int eventId, std::string studentId,
 
 void Registration::cancel(std::chrono::sys_seconds now,
                           std::chrono::sys_seconds eventStart) {
-    if (status_ == RegistrationStatus::CheckedIn) {
-        throw RegistrationError("Cannot cancel a checked-in registration.");
+    if (eventStart - now < std::chrono::hours(24)) {
+        throw RegistrationError(
+            "Cannot cancel less than 24 hours before the event starts (BR-03).");
     }
-    if (now >= eventStart) {
-        throw RegistrationError("Cannot cancel after the event starts.");
-    }
-    status_ = RegistrationStatus::Cancelled;
+    status_ = next(status_, Trigger::Cancel);
 }
 
 void Registration::checkIn() {
-    if (status_ == RegistrationStatus::Cancelled) {
-        throw RegistrationError("Cannot check in a cancelled registration.");
-    }
-    status_ = RegistrationStatus::CheckedIn;
+    status_ = next(status_, Trigger::CheckIn);
 }
 
 } // namespace clubhub

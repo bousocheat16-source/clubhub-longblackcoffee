@@ -1,4 +1,3 @@
-cat << 'EOF' > src/club.cpp
 #include "clubhub/club.hpp"
 #include <utility>
 
@@ -22,4 +21,3 @@ void Club::publish(const Event& e) {
 }
 
 } // namespace clubhub
-EOF
