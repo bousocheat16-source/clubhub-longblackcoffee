@@ -34,13 +34,13 @@ EventLoadResult loadEventsCsv(std::istream& in) {
         }
 
         try {
-            result.events.emplace_back(fields[0], fields[1],
+            result.events.emplace_back(std::stoi(fields[0]), fields[1],
                                        parseTimePoint(fields[2]), fields[3],
                                        std::stoi(fields[4]));
         } catch (const std::invalid_argument& e) {
             result.errors.push_back({lineNo, e.what()});
         } catch (const std::out_of_range&) {
-            result.errors.push_back({lineNo, "capacity is too large"});
+            result.errors.push_back({lineNo, "number is too large"});
         }
     }
     return result;

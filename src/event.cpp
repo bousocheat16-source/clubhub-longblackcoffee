@@ -9,13 +9,14 @@
 
 namespace clubhub {
 
-Event::Event(std::string id, std::string title, TimePoint start,
-             std::string location, int capacity)
-    : id_{std::move(id)}, title_{std::move(title)}, start_{start},
-      location_{std::move(location)}, capacity_{capacity} {
-    if (id_.empty() || title_.empty()) {
-        throw std::invalid_argument{"id and title must not be empty"};
-    }
+Event::Event(int id, std::string title, TimePoint start,
+             std::string location, int capacity,
+             std::string description)
+    : id_{id}, title_{std::move(title)}, start_{start},
+      location_{std::move(location)}, capacity_{capacity}, description_{std::move(description)} {
+    if (id_ <= 0 || title_.empty()) {
+    throw std::invalid_argument{"id must be positive and title must not be empty"};
+  }
     if (capacity_ <= 0) {
         throw std::invalid_argument{"capacity must be positive"};
     }
