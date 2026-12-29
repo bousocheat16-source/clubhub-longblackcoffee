@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(clubhub_core
+    src/club.cpp
     src/event.cpp
     src/event_csv.cpp
     src/ConsoleOutput.cpp
