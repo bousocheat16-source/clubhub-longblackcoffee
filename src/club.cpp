@@ -19,5 +19,7 @@ void Club::publish(const Event& e) {
     }
     events_.push_back(e);
 }
-
 }
+
+ // namespace clubhub
+
