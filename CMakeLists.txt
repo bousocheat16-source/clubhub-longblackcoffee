@@ -6,10 +6,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(clubhub_core
+    src/club.cpp
     src/event.cpp
     src/event_csv.cpp
     src/ConsoleOutput.cpp
     src/Student.cpp
+    src/registration.cpp
+    src/registration_rules.cpp
 )
 target_include_directories(clubhub_core PUBLIC include)
 target_compile_definitions(clubhub_core PRIVATE CLUBHUB_VERSION="${PROJECT_VERSION}")
@@ -49,6 +52,7 @@ add_executable(clubhub_tests
     tests/ConsoleOutputTest.cpp
     tests/StudentPrivacyTest.cpp
     tests/cancellation_rule_test.cpp
+    tests/registration_rules_test.cpp
 )
 target_link_libraries(clubhub_tests PRIVATE clubhub_core GTest::gtest_main)
 

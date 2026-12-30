@@ -1,0 +1,29 @@
+@startuml
+title Monthly report
+actor "Administrator" as E1
+participant "CLI" as E2
+participant "ReportService" as E3
+participant "EventRepository" as E4
+participant "RegistrationRepository" as E5
+E1 -> E2 : request report (month)
+activate E2
+E2 -> E3 : monthlyReport (month)
+activate E3
+E3 -> E4 : findByMonth (month)
+activate E4
+E4 --> E3 : vector<Event>
+deactivate E4
+loop [for each event]
+  E3 -> E5 : findByEvent (eventId)
+  activate E5
+  E5 --> E3 : vector<Registration>
+  deactivate E5
+end
+opt [no events this month]
+  E3 -> E3 : mark report empty
+end
+E3 --> E2 : MonthlyReport
+deactivate E3
+E2 --> E1 : show report
+deactivate E2
+@enduml
