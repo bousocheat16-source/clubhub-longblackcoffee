@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 
+#include "student.hpp"
 #include <optional>
 #include <string>
 #include <string_view>
