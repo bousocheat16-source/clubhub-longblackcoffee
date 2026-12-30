@@ -9,7 +9,7 @@ Version 1.0 · 2026-12-29 · Team longblackcoffee
 - **Email Service (secondary):** Sends registration confirmations and 24-hour event reminders.
 
 ## Relationships
-- **«include» Register for event / Check in student → Identify student:** Both "Register for event" (`US-02`) and "Check in student" (`US-07`) always look up and verify the student by student ID before reserving or marking a seat. Extracting "Identify student" (`UC6`) keeps those shared validation steps defined once and avoids duplicating them across two flows.
+- **«include» Register for event → Identify student:** "Register for event" (`US-02`) always looks up and verifies the student by student ID before reserving a seat. Extracting "Identify student" (`UC6`) keeps those validation steps in one place.
 - **«extend» Join waiting list → Register for event:** Only when an event has reached full capacity (`FR-06`) does the student receive the optional waiting-list offer (`US-10`, Should). Normal registrations do not execute this path, so modelling it as an extension keeps the base "Register for event" (`UC3`) flow clean and focused on the standard booking path.
 
 ## Use case to story
@@ -21,7 +21,7 @@ Version 1.0 · 2026-12-29 · Team longblackcoffee
 | Register for event | Student, Email Service | US-02 |
 | Join waiting list | Student | US-10 |
 | Cancel registration | Student | US-03 |
-| Identify student | Student, Organiser (included) | US-02, US-07 |
+| Identify student | Student (included) | US-02 |
 | Check in student | Organiser | US-07, US-12 |
 | Register club | Club Leader | US-05 |
 | Approve or reject club | Administrator | US-06 |
