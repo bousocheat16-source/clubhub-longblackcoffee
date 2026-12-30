@@ -14,6 +14,8 @@ Version 1.1 · 2026-12-30 · Team longblackcoffee
 | `Club` `+publish(e: Event): void` | `Club::publish(const Event&)` in `src/club.cpp` | ✓ |
 | `ClubStatus::Pending`, `Approved`, `Rejected` | `enum class ClubStatus` in `club.hpp` | ✓ |
 | `Club "1" *-- "0..*" Event` | `Club::events_` (`std::vector<Event>`) | ✓ |
+| `Club` `-category: string` | `Club::category_` (`category()`) | ✓ |
+| `Club` `+reject(): void` | `Club::reject()` in `src/club.cpp` | ✓ |
 | `class Event` | `include/clubhub/event.hpp` (`clubhub::Event`) | ✓ |
 | `Event` `-id: int` | `Event::id_` (`id()`) | ✓ |
 | `Event` `-title: string` | `Event::title_` (`title()`) | ✓ |
@@ -23,16 +25,17 @@ Version 1.1 · 2026-12-30 · Team longblackcoffee
 | `Event` `-description: string` | `Event::description_` (`description()`) | ✓ |
 | `Event` `+isInPast(now: sys_seconds): bool` | `Event::isInPast(TimePoint)` | ✓ |
 | `class Student` | `include/clubhub/student.hpp` (`clubhub::Student`) | ✓ |
-| `Student` `-id: string` | `Student::id_` (`id()`) | ✓ |
+| `Student` `-studentId: string` | `Student::id_` (`id()`) | ✓ |
 | `Student` `-name: string` | `Student::name_` (`name()`) | ✓ |
 | `Student` `-email: string` | `Student::email_` (`email()`) | ✓ |
 | `Student` `-phone: string [0..1]` | `Student::phone_` (`std::optional<std::string>`) | ✓ |
 | `Student` `-facultyAndYear: string [0..1]` | `Student::facultyAndYear_` (`std::optional<std::string>`) | ✓ |
 | `Student` `-remindByEmail: bool` | `Student::remindByEmail_` (`remindersByEmail()`) | ✓ |
-| `Student` `+giveSmsConsent()`, `+withdrawSmsConsent()`, `+setEmailReminders()`, `+setFacultyAndYear()`, `+clearFacultyAndYear()`, `+redacted()` | `src/Student.cpp` | ✓ |
+| (code only) `giveSmsConsent()`, `withdrawSmsConsent()`, `setEmailReminders()`, `setFacultyAndYear()`, `clearFacultyAndYear()`, `redacted()` | `src/Student.cpp` | ✓ |
 | `class Registration` | `include/clubhub/registration.hpp` (`clubhub::Registration`) | ✓ |
 | `Registration` `-id: int` | `Registration::id_` (`id()`) | ✓ |
 | `Event "1" -- "0..*" Registration` | `Registration::eventId_` (`int`; many side handled by repository) | ✓ |
+| `Student "0..*" -- "0..*" Club` | Not implemented yet, planned for a later sprint | ✗ |
 | `Student "1" -- "0..*" Registration` | `Registration::studentId_` (`std::string`; many side handled by repository) | ✓ |
 | `Registration` `-status: RegistrationStatus` | `Registration::status_` (`status()`) | ✓ |
 | `Registration` `-registeredAt: sys_seconds` | `Registration::registeredAt_` (`registeredAt()`) | ✓ |
@@ -41,7 +44,6 @@ Version 1.1 · 2026-12-30 · Team longblackcoffee
 | `RegistrationStatus::Registered`, `Cancelled`, `CheckedIn`, `Waitlisted` | `enum class RegistrationStatus` in `registration.hpp` | ✓ |
 | (code only) `RegistrationError` | Exception type for BR-01..BR-05; utility exception omitted from domain diagram | ✓ |
 | (code only) `parseTimePoint`, `formatTimePoint`, `maskId` | Free helper functions outside domain entity state | ✓ |
-| (code only) `Student::facultyAndYear_`, `remindByEmail_` | Added to `Club Hub domain classes` v1.0 to match Lab-03 privacy rules | ✓ |
 
 ## Differences from Generated C++ Skeleton (`gicitc.com` Export → C++ code…)
 
