@@ -1,0 +1,43 @@
+@startuml
+title Club Hub use cases
+left to right direction
+rectangle "ITC Club Hub" as E1 {
+  usecase "Publish a club event" as E2 #D0EBFF
+  usecase "Submit a new club registration" as E3 #D0EBFF
+  usecase "Cancel an event registration" as E4 #D0EBFF
+  usecase "Register for an event" as E5 #D0EBFF
+  usecase "Browse upcoming events" as E6 #D0EBFF
+  usecase "Check in registered students at the door" as E11 #D0EBFF
+  usecase "Approve or reject a pending club" as E12 #D0EBFF
+  usecase "Queue door check-ins offline when Wi-Fi drops" as E13 #D0EBFF
+  usecase "Generate monthly club activity report" as E14 #D0EBFF
+  usecase "Join waiting list for a full event" as E15 #FFF3BF
+  usecase "Send event reminder" as E16 #D0EBFF
+  usecase "Export personal data and purge expired records" as E17 #D0EBFF
+  usecase "View aggregated attendance stats by faculty and year" as E18 #D0EBFF
+  usecase "Identify student" as E19 #FFF3BF
+}
+actor "Student" as E7 #D0EBFF
+actor "Club Leader" as E8 #D0EBFF
+actor "Organiser" as E9 #D0EBFF
+actor "Administrator" as E10 #D0EBFF
+actor "Email Service" as E20 #D0EBFF
+E10 -- E14
+E17 -- E7
+E7 -- E16
+E9 -- E13
+E20 -- E5
+E7 -- E5
+E15 ..> E5 : <<extend>>
+E5 ..> E19 : <<include>>
+E9 -- E11
+E8 -- E2
+E4 ..> E19 : <<include>>
+E10 -- E12
+E20 -- E16
+E11 ..> E19 : <<include>>
+E7 -- E6
+E8 -- E3
+E18 -- E8
+E7 -- E4
+@enduml
